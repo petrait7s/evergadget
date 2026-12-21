@@ -1,0 +1,35 @@
+/* Category tiles */
+.category-tile {
+  position: relative; display: block; width: 250px; height: 330px; border-radius: var(--radius);
+  overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-line);
+  }
+.category-tile:hover { --lift: -6px; border-color: var(--color-line-strong); }
+.category-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
+.category-tile:hover img { transform: scale(1.06); }
+.category-tile__art { position: absolute; inset: 0; }
+.category-tile__shade { position: absolute; inset: 0; background: linear-gradient(to top, color-mix(in srgb, var(--color-bg) 92%, transparent), color-mix(in srgb, var(--color-bg) 10%, transparent) 55%); }
+.category-tile__no { position: absolute; top: 16px; left: 16px; font-size: 10px; font-weight: 800; letter-spacing: 0.16em; color: var(--color-text-dim); }
+.category-tile__bottom { position: absolute; left: 18px; right: 18px; bottom: 18px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.category-tile h3 { font-size: 1.15rem; }
+.category-tile p { margin-top: 6px; font-size: var(--fs-xs); color: var(--color-text-dim); }
+@media (min-width: 768px) { .category-tile { width: 290px; height: 380px; } }
+
+/* Featured */
+.featured__tabs { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.featured__tabs .chips { overflow-x: auto; scrollbar-width: none; }
+.featured__tabs .chips::-webkit-scrollbar { display: none; }
+.rail__item { width: 246px; }
+@media (min-width: 768px) { .rail__item { width: 290px; } }
+
+/* Promo */
+.promo {
+  margin-top: clamp(72px, 10vw, 128px);
+  padding: clamp(32px, 6vw, 72px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+}
+.promo__copy { display: grid; gap: 20px; justify-items: start; max-width: 680px; }
+.promo h2 { font-size: var(--fs-h2); }
+.promo p { max-width: 54ch; color: var(--color-text-dim); }
+

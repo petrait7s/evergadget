@@ -1,0 +1,75 @@
+/* ===== GADGETVERSE DESIGN TOKENS =====
+   Theme: Midnight Navy + Electric Blue. ALL colors live in this file; every other stylesheet
+   consumes them via var(--color-*) / color-mix(). To re-skin, edit ONLY this file.
+   `static` => every variable is always emitted (JS reads --tone-* at runtime). */
+@theme static {
+  /* brand palette */
+  --color-primary: #0a4fb8;
+  --color-navy-deep: #07152d;
+  --color-navy: #102b55;
+  --color-electric: #2563eb;
+  --color-sky: #60a5fa;
+  --color-soft-white: #eaf2ff;
+
+  /* semantic */
+  --color-bg: #07152d;
+  --color-bg-elevated: #0a1c3a;
+  --color-surface: rgb(234 242 255 / 0.055);
+  --color-surface-2: rgb(234 242 255 / 0.1);
+  --color-line: rgb(234 242 255 / 0.11);
+  --color-line-strong: rgb(234 242 255 / 0.22);
+  --color-text: #eaf2ff;
+  --color-text-dim: #a9bcdf;
+  --color-muted: #7b93bb;
+  --color-accent: #2563eb;
+  --color-accent-soft: #60a5fa;
+  --color-accent-ink: #eaf2ff;
+  --color-danger: #ff7b8a;
+  --color-ok: #5fd39a;
+
+  /* scroll color-morph tones (must stay plain hex: parsed by JS) */
+  --tone-deep: #07152d;
+  --tone-mid: #0c2350;
+  --tone-royal: #0b3b85;
+
+  --font-sans: 'Plus Jakarta Sans Variable', 'Hind Siliguri', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+:root {
+  /* live page background, animated by useColorMorph (falls back to deep navy) */
+  --page-bg: var(--tone-deep);
+
+  --header-h: 64px;
+  --gutter: clamp(18px, 5vw, 56px);
+  --max: 1280px;
+
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 18px 40px -18px rgb(2 8 22 / 0.7);
+  --shadow-glow: 0 0 44px -8px color-mix(in srgb, var(--color-accent) 55%, transparent);
+  --shadow-curtain: 0 -26px 60px -24px rgb(2 8 22 / 0.8);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur: 320ms;
+  --dur-slow: 700ms;
+
+  --perspective: 1000px;
+  --curtain-radius: clamp(24px, 4vw, 44px);
+
+  --z-header: 50;
+  --z-backdrop: 40;
+  --z-sheet: 60;
+
+  --fs-xs: 0.72rem;
+  --fs-sm: 0.86rem;
+  --fs-base: 1rem;
+  --fs-lg: clamp(1.1rem, 1rem + 0.5vw, 1.3rem);
+  --fs-h2: clamp(2rem, 1.2rem + 3.6vw, 3.8rem);
+  --fs-h1: clamp(2.7rem, 1.4rem + 6vw, 5.6rem);
+
+  color-scheme: dark;
+}

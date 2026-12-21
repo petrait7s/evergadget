@@ -1,0 +1,93 @@
+.mobile-tabs {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: calc(var(--z-header) + 1);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 8px max(10px, env(safe-area-inset-left, 0px)) calc(8px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--color-line-strong);
+  background: color-mix(in srgb, var(--color-bg-elevated) 82%, transparent);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+
+.mobile-tabs__item {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 48px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: var(--radius-sm);
+  color: var(--color-muted);
+  transition: color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-tabs__item:hover {
+  color: var(--color-text-dim);
+  background: var(--color-surface);
+}
+
+.mobile-tabs__item.is-active {
+  color: var(--color-accent-soft);
+}
+
+.mobile-tabs__item:focus-visible {
+  outline: 2px solid var(--color-accent-soft);
+  outline-offset: -2px;
+}
+
+.mobile-tabs__icon {
+  position: relative;
+  display: grid;
+  width: 26px;
+  height: 23px;
+  place-items: center;
+}
+
+.mobile-tabs__label {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.015em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mobile-tabs__badge {
+  position: absolute;
+  top: -5px;
+  right: -10px;
+  display: grid;
+  min-width: 16px;
+  height: 16px;
+  padding-inline: 4px;
+  place-items: center;
+  border: 1.5px solid var(--color-bg-elevated);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+@media (min-width: 900px) {
+  .mobile-tabs { display: none; }
+}
+
+@media (max-width: 899px) {
+  body {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-tabs__item { transition: none; }
+}

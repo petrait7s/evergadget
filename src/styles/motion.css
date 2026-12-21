@@ -1,0 +1,55 @@
+/* ===== PHASE 2 — MOTION / DEPTH SYSTEM =====
+   Curtain blocks, scroll reveals, pointer tilt. All gated for reduced motion at the bottom. */
+
+/* Lenis (smooth scroll) required rules, kept here instead of importing vendor css with !important */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+
+/* Curtain */
+.curtain { position: relative; }
+.curtain__inner { transform-origin: 50% 0; will-change: transform, opacity; }
+.curtain--lift {
+  margin-top: calc(var(--curtain-radius) * -1);
+  border-radius: var(--curtain-radius) var(--curtain-radius) 0 0;
+  background: var(--page-bg);
+  border-top: 1px solid var(--color-line);
+  box-shadow: var(--shadow-curtain);
+}
+.curtain--lift > .curtain__inner { padding-top: var(--curtain-radius); }
+.curtain:not(:last-of-type) > .curtain__inner { padding-bottom: calc(var(--curtain-radius) + 16px); }
+
+/* Scroll reveal with shallow 3D tilt */
+.reveal {
+  opacity: 0;
+  transform: perspective(var(--perspective)) translate3d(0, 30px, 0) rotateX(9deg) scale(0.985);
+  transform-origin: 50% 100%;
+  transition: opacity 700ms var(--ease-out), transform 800ms var(--ease-out);
+}
+.reveal.is-in { opacity: 1; transform: none; }
+.reveal--fill { display: flex; }
+.reveal--fill > * { flex: 1; min-width: 0; }
+
+/* Pointer tilt + glare (JS sets --rx --ry --mx --my --glare only on fine pointers) */
+[data-tilt] {
+  transform: perspective(var(--perspective)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0, var(--lift, 0px), 0);
+  transition: transform 280ms var(--ease-out), border-color var(--dur);
+}
+[data-tilt]::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: var(--glare, 0);
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-accent-soft) 20%, transparent), transparent 62%);
+  transition: opacity var(--dur);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  [data-tilt] { transform: none; }
+  [data-tilt]::after { display: none; }
+  .curtain__inner { will-change: auto; }
+}
+
+/* Inside a lifted curtain the radius already provides top breathing room: tighten legacy section spacing */
+.curtain--lift .section { padding-top: clamp(20px, 3.5vw, 48px); }
+.curtain--lift .promo { margin-top: clamp(20px, 3.5vw, 48px); }

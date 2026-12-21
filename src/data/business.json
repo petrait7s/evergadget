@@ -1,0 +1,21 @@
+{
+  "name": "EVER GADGET",
+  "category": "Electronics",
+  "address": {
+    "streetAddress": "Rezwan Complex (2nd Floor), Reazuddin Bazar",
+    "addressLocality": "Chittagong",
+    "postalCode": "1100",
+    "addressCountry": "BD",
+    "display": "Rezwan Complex (2nd Floor), Reazuddin Bazar, Chittagong 1100, Bangladesh"
+  },
+  "mobileDisplay": "01806-403829",
+  "mobileTel": "+8801806403829",
+  "email": "ever.gadget.ctg1@gmail.com",
+  "whatsappDisplay": "+880 1311-806156",
+  "whatsappDigits": "8801311806156",
+  "whatsappUrl": "https://wa.me/8801311806156",
+  "tiktokUrl": "https://www.tiktok.com/@ever.gadget",
+  "businessHours": "Always open",
+  "service": "Delivery",
+  "recommendationInformation": "100% recommend (8 reviews)"
+}

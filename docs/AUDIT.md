@@ -1,0 +1,72 @@
+# EVER GADGET (internal project: GadgetVerse) — Audit (2026-12-21) and r13 Fix Status
+
+Historical baseline: React 19 + Vite 6 + TS 5.7 + Framer Motion + Tailwind v4. An earlier baseline build was reported as passed; the r13 build is currently blocked because the lockfile lacks two declared dependencies and registry DNS fails. Do not treat the historical bundle-size figures as r13 measurements.
+
+## Bugs
+| # | Finding | Status |
+|---|---------|--------|
+| B1 | Home Featured rail empty: category default `'All'` never matched any product | FIXED (P0) |
+| B2 | Header search ignored on `/shop` | FIXED (P0) |
+| B3 | No scroll reset on route change; `/#anchor` links did full reloads | FIXED (P0, `ScrollToTop` + router `Link`) |
+| B4 | Cart/wishlist lost on refresh | FIXED (P0, Zustand + persist, key `gadgetverse-store-v1`) |
+| B5 | `alert()` for checkout/newsletter | FIXED (inline status messages) |
+| B6 | Dead `#footer` links, 404 used `<a href="/">` | FIXED (`/info/:slug` pages, `Link`) |
+| B7 | No product detail route, no real checkout | FIXED v1 (P1: PDP + checkout UI). Polish in Phase 6; real orders in backend phase |
+
+## Mobile / app-feel
+| # | Finding | Status |
+|---|---------|--------|
+| M1 | `100vh` (6x) caused URL-bar jump | FIXED → `100dvh` |
+| M2 | No safe-area / `viewport-fit=cover` | FIXED (basic; bottom-bar safe-area comes with Phase 4) |
+| M3 | No manifest/icons/favicon | PARTIAL (manifest/icons present; official `vite-plugin-pwa` configured in source; install/worker/offline verification blocked by dependency recovery) |
+| M4 | Framer Motion ignored reduced-motion | FIXED (`MotionConfig reducedMotion="user"`) |
+| M5 | 22x `backdrop-filter`, 24x `blur` | STATIC CHECK PASSED: only header and mobile tab bar use `backdrop-filter`; browser profiling remains pending |
+| M6 | No bottom tab bar, sheets, page transitions | IMPLEMENTED IN SOURCE (P4); runtime/browser verification pending |
+
+## Code health
+| # | Finding | Status |
+|---|---------|--------|
+| C1 | 4,288-line CSS, 277 `!important`, header block redeclared 66x | FIXED (P1): ~900 lines of token-based CSS in `src/styles/`, 1 intentional `!important` |
+| C2 | Backup files in `src/` (3 CSS ~111KB, 3 TSX) | FIXED (deleted) |
+| C3 | Tailwind v4 installed but unused | DECIDED: kept for `@theme` tokens (`tokens.css`); utility classes not used so far |
+| C4 | State prop-drilled from `App.tsx` | FIXED (P1-05) |
+
+## Design / data
+| # | Finding | Status |
+|---|---------|--------|
+| D1 | Spec = orange+graphite, code = navy/blue | RESOLVED: user chose **Midnight Navy + Electric Blue** as final (Phase 2) |
+| D2 | 15 external Unsplash image URL references remain in mock catalogue data, with some reused | MITIGATED: all external image URLs are OFF by default; r13 allows approved local paths while remote loading remains opt-in; approved product photography/cutouts still needed (P1-08) |
+| D3 | Product model lacks slug, brand, variants, stock, gallery, specs, warranty | FIXED except `variants` (P1-07) |
+| D4 | 6 categories vs 12 in spec | FIXED (12 categories) |
+| D5 | No transparent product cutouts / GLB for 3D hero | OPEN — asset dependency (see PROGRESS.md) |
+| D6 | Vite SPA hurts SEO/share previews for product pages | PARTIAL: route-specific metadata shells and Product JSON-LD are source-tested; canonical URLs/sitemap require a real site URL; not full SSR and not production/browser verified |
+
+
+## r13 release stabilization findings
+| Finding | Exact result | Status |
+|---|---|---|
+| R1 | `package.json` declares `embla-carousel-react@^8.6.0` and `vite-plugin-pwa@^2.0.0`; both are absent from lockfile root dependencies and package records. | BLOCKED: npm registry DNS returns `EAI_AGAIN`; offline metadata returns `ENOTCACHED`. |
+| R2 | `npm ci`, `npx tsc -b`, `npm run build` | NOT PASSED: install fails at registry lookup; type/build fail due missing dependencies/types. |
+| R3 | Local image gating previously tied local assets to `VITE_REMOTE_IMAGES`. | FIXED in r13: local/self-hosted paths allowed; all remote image URLs remain opt-in. |
+| R4 | Checkout district/area and courier rates | PARTIAL: 64 district names checked; no area/upazila/thana dataset or verified courier rate card. |
+| R5 | Payments, courier, warranty and notifications | DEMO/UI ONLY: no credentials, live APIs, webhooks or manufacturer registry. |
+| R6 | Browser journeys / Lighthouse | BLOCKED: Chromium and Playwright exist, but Vite cannot run (`vite: not found`); Lighthouse CLI absent. |
+
+
+## 2026-12-21 — Homepage visual restraint pass
+- Removed decorative hero labels, floating badges/icons, ghost wordmark, orbital/halo/reflection graphics, scroll/progress/number indicators and motion prompt from actual JSX/data/CSS.
+- Removed the generic featured-section eyebrow and swipe micro-copy; removed the lower homepage promo ornament/slogan and category-card micro-labels, duplicate decorative numbers and floor/reflection layers. Kept real navigation controls, product filtering, featured product links and both hero CTAs.
+- Hero now uses catalogue ProductImage and restrained layout styling. No approved product photography is present, so neutral catalogue fallback art remains until approved assets arrive.
+- `npm run audit:ui`: 48/48 passed. `npm ci`, TypeScript and production build remain blocked by npm registry DNS failure and absent dependencies. Browser review not performed.
+
+
+## r15 — Production preparation audit
+See `docs/PRODUCTION-AUDIT.md` for the full production checklist and owner inputs. Key outcomes:
+- Owner-supplied business data is centralized in `src/data/business.json`; Contact and Footer use the official mobile, separate WhatsApp, email, address and TikTok details. The address link is a search URL, not fabricated coordinates.
+- Header/Footer share `Brand.tsx` and optional `VITE_BRAND_LOGO_PATH`. No official logo was supplied; the previous lightning mark was removed from brand rendering and app icons are neutral placeholders.
+- Removed mock review scores, stock assertions, promotional badges and unverified warranty claims from customer-facing product views. Sample catalogue pricing/availability is disclosed.
+- Demo customer PII, orders and alert preferences are not persisted to localStorage; the old v2 storage key is cleared. Product alert form no longer collects email.
+- Product JSON-LD omits offers, prices, availability, ratings and reviews. ElectronicsStore JSON-LD uses only the supplied business data. No aggregateRating, geo coordinates or invented branches.
+- Route SEO includes titles/descriptions, Open Graph/Twitter metadata, canonical URLs only for valid HTTPS `VITE_SITE_URL`, noindex for session routes, robots rules and a public-only sitemap.
+- Apache `.htaccess`, Netlify-compatible `_redirects`, and compatible-host `_headers` files added. Deployment instructions are in `docs/DEPLOYMENT.md`.
+- `npm ci` and `npm install` remain blocked by `EAI_AGAIN registry.npmjs.org`; the lockfile still lacks Embla and vite-plugin-pwa. `npx tsc -b`/`npm run build` are not successful because dependencies are missing. Static audit passed 58/58; TS syntax transpilation 49 files; CSS parsing 17 files; SEO fixture 49 shells / 43 public sitemap entries. No browser/Lighthouse/PWA runtime pass is claimed.

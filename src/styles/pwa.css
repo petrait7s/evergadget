@@ -1,0 +1,15 @@
+.install-prompt {
+  position: fixed; z-index: calc(var(--z-sheet) - 1); right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: calc(78px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 10px;
+  width: min(420px, calc(100vw - 32px)); padding: 12px; border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius); background: var(--color-bg-elevated); box-shadow: var(--shadow-card);
+}
+.install-prompt__icon { display: grid; width: 36px; height: 36px; flex: none; place-items: center; border-radius: 11px; background: var(--color-surface-2); color: var(--color-accent-soft); }
+.install-prompt__copy { display: grid; min-width: 0; flex: 1; gap: 2px; }
+.install-prompt__copy strong { font-size: var(--fs-xs); }
+.install-prompt__copy small { color: var(--color-text-dim); font-size: 10px; }
+.install-prompt__action { min-height: 36px; padding-inline: 13px; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font-size: var(--fs-xs); font-weight: 800; }
+.install-prompt__dismiss { display: grid; width: 30px; height: 30px; flex: none; place-items: center; border-radius: 50%; color: var(--color-muted); }
+.install-prompt__dismiss:hover { background: var(--color-surface); color: var(--color-text); }
+@media (min-width: 900px) { .install-prompt { right: 24px; bottom: 24px; } }
+@media (prefers-reduced-motion: reduce) { .install-prompt * { transition: none; } }

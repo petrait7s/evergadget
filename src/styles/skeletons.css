@@ -1,0 +1,19 @@
+.skeleton { display: block; overflow: hidden; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--color-text) 9%, transparent); animation: skeleton-pulse 1.35s ease-in-out infinite alternate; }
+@keyframes skeleton-pulse { from { opacity: 0.55; } to { opacity: 1; } }
+.page-skeleton { min-height: 70dvh; padding-top: clamp(32px, 6vw, 72px); }
+.page-skeleton__intro { display: grid; gap: 14px; margin-bottom: 30px; }
+.skeleton--eyebrow { width: 118px; height: 10px; }
+.skeleton--title { width: min(420px, 82%); height: clamp(34px, 6vw, 58px); border-radius: 12px; }
+.skeleton--copy { width: min(360px, 70%); height: 13px; }
+.page-skeleton__toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 26px; }
+.skeleton--chip { width: 76px; height: 36px; border-radius: var(--radius-pill); }
+.skeleton--select { width: 150px; height: 44px; margin-left: auto; border-radius: var(--radius-pill); }
+.page-skeleton__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.page-skeleton__card { display: grid; gap: 10px; min-width: 0; }
+.skeleton--image { width: 100%; aspect-ratio: 1; border-radius: var(--radius); }
+.skeleton--meta { width: 44%; height: 9px; }
+.skeleton--product-title { width: 78%; height: 15px; }
+.skeleton--price { width: 36%; height: 15px; }
+@media (min-width: 700px) { .page-skeleton__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+@media (min-width: 1100px) { .page-skeleton__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; opacity: 0.75; } }
