@@ -45,3 +45,20 @@ See `docs/BUILD-PLAN.md` for stable task IDs, acceptance criteria and exact stat
 
 ## Production preparation (r15; within existing frontend scope)
 The existing storefront now has centralized owner-supplied business contact details, a configurable central logo fallback, route-aware SEO shells/business metadata, private-route noindex handling, robots/sitemap generation, and static-host fallback configuration. The lockfile remains stale because npm registry DNS fails; TypeScript/build/browser/PWA/Lighthouse verification is still pending. See `docs/DEPLOYMENT.md` and `docs/PRODUCTION-AUDIT.md`.
+
+
+## Approved visual refinement — r16 (not a new roadmap phase)
+On 2026-12-21 the owner approved the Dark Amber theme, native-app-inspired mobile experience and preservation of the current desktop layout. This refinement changes the shared design tokens and mobile presentation only. It does not add roadmap tasks, routes, shopping features, dependencies, backend services or admin scope. Existing Phase 0–8 implementation and verification gates remain unchanged.
+
+
+## r17 — Approved Storefront Upgrade (2026-12-21)
+The owner approved the uploaded `EVER GADGET: Storefront UI/UX, Category and Feature Upgrade` brief. This is the current authoritative scope for the four storefront-upgrade phases below. It supersedes the earlier r16 note to preserve the desktop layout and add no features, but only for the explicit requirements in the approved brief.
+
+1. **Upgrade Phase 1 — Taxonomy, data and migration:** four main categories; groups and types; 24 existing products with stable IDs/slugs; legacy category redirects; Zustand store v4 migration; structured-data SEO prerender.
+2. **Upgrade Phase 2 — Navigation and browsing:** desktop mega-menu/search/category row; mobile navigation and `/categories`; search-first `/search` with bilingual voice, synonyms, typo tolerance and URL query.
+3. **Upgrade Phase 3 — Listing and product experience:** URL-backed filters/sort, product-card interaction model, gallery icon correction, readable comparison and related products.
+4. **Upgrade Phase 4 — Homepage and cart:** ordered homepage sections, local recently viewed IDs, trust strip, cart district continuity, WhatsApp order enquiry and remaining listed defects.
+
+**Current status:** source implementation has been added for all four upgrade phases. Full acceptance is not yet verified because npm registry DNS prevented dependency installation; strict typecheck/production build and real browser tests remain pending. See `docs/PROGRESS.md`. The 24-product catalogue is preserved; no approved product images were fabricated.
+
+**Owner confirmation still required:** the specification says the separate owner list contains 52 product types, but the four-category type list as written enumerates 55 distinct type entries. The referenced nine-main-category owner list was not included in the source archive. The five starred types (Smartphones, Tablets, Laptops, Soundbars, Digital & Action Cameras) remain flagged for confirmation.

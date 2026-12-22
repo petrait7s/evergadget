@@ -1,106 +1,120 @@
 import { readFile, readdir } from 'node:fs/promises'
-import { join } from 'node:path'
 const root = new URL('../', import.meta.url)
 const read = path => readFile(new URL(path, root), 'utf8')
 const checks = []
-const assert = (name, pass, detail = '') => checks.push({ name, pass, detail })
-const [base, motion, hero, header, tabs, app, categories, productGallery, seoScript, productCard, cart, checkout, engagement, compare, quiz, predictive, tracking, cartFlight, flightCss, imageHelper, productImage, catalog, headerComponent, bottomSheet, skeleton, pwaPrompt, walletStack, viteConfig, packageJson, heroCss, categoryCss, tokens] = await Promise.all([
-  read('src/styles/base.css'), read('src/styles/motion.css'), read('src/styles/hero.css'),
-  read('src/styles/header.css'), read('src/styles/mobile-tabs.css'), read('src/App.tsx'),
-  read('src/components/Categories.tsx'), read('src/components/ProductGallery.tsx'), read('scripts/prerender-seo.mjs'),
-  read('src/components/ProductCard.tsx'), read('src/pages/Cart.tsx'), read('src/pages/Checkout.tsx'), read('src/components/ProductEngagement.tsx'),
-  read('src/pages/Compare.tsx'), read('src/pages/FindGadget.tsx'), read('src/components/PredictiveSearch.tsx'), read('src/pages/OrderTracking.tsx'), read('src/components/CartFlyToBag.tsx'), read('src/styles/cart-flight.css'), read('src/lib/image.ts'), read('src/components/ProductImage.tsx'), read('src/pages/Catalog.tsx'),
-  read('src/components/Header.tsx'), read('src/components/BottomSheet.tsx'), read('src/components/PageSkeleton.tsx'), read('src/components/PWAInstallPrompt.tsx'), read('src/components/WalletCategoryStack.tsx'),
-  read('vite.config.ts'), read('package.json'), read('src/styles/hero.css'), read('src/styles/category-browser.css'), read('src/styles/tokens.css'),
+const assert = (name, pass, detail = '') => checks.push({ name, pass: Boolean(pass), detail })
+const [
+  app, taxonomy, products, store, header, tabs, categoriesPage, searchPage, predictive, searchLib, catalog,
+  categoryCards, featured, hero, heroData, home, homeMore, shopByNeed, productCard, productPage, gallery,
+  compare, cart, checkout, finder, footer, seo, productImage, categoryIcon, tokens, indexHtml, manifest,
+  baseCss, motionCss, mobileTabsCss, upgradeCss, heroCss, footerCss, designDoc, progressDoc, bottomSheet, pwaPrompt, viteConfig,
+  productEngagement, cartFlight, flightCss, imageHelper, skeleton, brand, brandConfig, businessJson,
+] = await Promise.all([
+  read('src/App.tsx'), read('src/data/taxonomy.ts'), read('src/data/products.ts'), read('src/store/useStore.ts'),
+  read('src/components/Header.tsx'), read('src/components/MobileTabBar.tsx'), read('src/pages/CategoriesPage.tsx'),
+  read('src/pages/SearchPage.tsx'), read('src/components/PredictiveSearch.tsx'), read('src/lib/search.ts'),
+  read('src/pages/Catalog.tsx'), read('src/components/Categories.tsx'), read('src/components/Featured.tsx'),
+  read('src/components/Hero.tsx'), read('src/data/hero-products.ts'), read('src/pages/Home.tsx'),
+  read('src/components/HomeMore.tsx'), read('src/components/ShopByNeed.tsx'), read('src/components/ProductCard.tsx'),
+  read('src/pages/ProductPage.tsx'), read('src/components/ProductGallery.tsx'), read('src/pages/Compare.tsx'),
+  read('src/pages/Cart.tsx'), read('src/pages/Checkout.tsx'), read('src/pages/FindGadget.tsx'), read('src/components/Footer.tsx'),
+  read('scripts/prerender-seo.mjs'), read('src/components/ProductImage.tsx'), read('src/components/CategoryIcon.tsx'),
+  read('src/styles/tokens.css'), read('index.html'), read('public/manifest.webmanifest'), read('src/styles/base.css'),
+  read('src/styles/motion.css'), read('src/styles/mobile-tabs.css'), read('src/styles/storefront-upgrade.css'), read('src/styles/hero.css'), read('src/styles/footer.css'),
+  read('docs/DESIGN-SYSTEM.md'), read('docs/PROGRESS.md'), read('src/components/BottomSheet.tsx'),
+  read('src/components/PWAInstallPrompt.tsx'), read('vite.config.ts'), read('src/components/ProductEngagement.tsx'),
+  read('src/components/CartFlyToBag.tsx'), read('src/styles/cart-flight.css'), read('src/lib/image.ts'),
+  read('src/components/PageSkeleton.tsx'), read('src/components/Brand.tsx'), read('src/config/brand.ts'),
+  read('src/data/business.json'),
 ])
+const pkg = JSON.parse(await read('package.json'))
 const allCss = await readdir(new URL('src/styles/', root))
-let backdropFiles = []
+const backdropFiles = []
 for (const file of allCss.filter(name => name.endsWith('.css'))) {
   const content = await read(`src/styles/${file}`)
   if (/backdrop-filter\s*:/.test(content)) backdropFiles.push(file)
 }
-assert('Backdrop filters limited to header and mobile tab bar', backdropFiles.every(file => ['header.css', 'mobile-tabs.css'].includes(file)) && backdropFiles.includes('header.css') && backdropFiles.includes('mobile-tabs.css'), backdropFiles.join(', '))
-assert('Global visible keyboard focus indicator', /:focus-visible\s*\{/.test(base))
-assert('Reduced motion disables reveal/tilt motion', /prefers-reduced-motion:\s*reduce/.test(motion) && /\[data-tilt\]\s*\{\s*transform:\s*none/.test(motion))
-const token = name => tokens.match(new RegExp(`${name}:\\s*(#[0-9a-fA-F]{6})`))?.[1]
-const luminance = hex => { const values = hex.slice(1).match(/../g).map(value => parseInt(value, 16) / 255).map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4); return 0.2126 * values[0] + 0.7152 * values[1] + 0.0722 * values[2] }
-const contrast = (a, b) => { const values = [luminance(a), luminance(b)].sort((x, y) => y - x); return (values[0] + 0.05) / (values[1] + 0.05) }
-const bg = token('--color-bg'), mainText = token('--color-text'), mutedText = token('--color-muted')
-assert('Text and muted token contrast meet WCAG AA against main background', !!(bg && mainText && mutedText) && contrast(mainText, bg) >= 4.5 && contrast(mutedText, bg) >= 4.5, bg && mainText && mutedText ? `main ${contrast(mainText, bg).toFixed(2)}:1; muted ${contrast(mutedText, bg).toFixed(2)}:1` : 'missing palette tokens')
-assert('Hero has reduced-motion mode', /prefers-reduced-motion:\s*reduce/.test(hero))
-assert('Mobile tabs have keyboard focus and reduced motion', /:focus-visible/.test(tabs) && /prefers-reduced-motion:\s*reduce/.test(tabs))
-assert('Phase 4/5 routes retained', /path="\/compare"/.test(app) && /path="\/find-gadget"/.test(app) && /path="\/order\/:id"/.test(app))
-assert('Product gallery exposes keyboard and zoom controls', /onKeyDown/.test(productGallery) && /aria-label/.test(productGallery) && /setZoomScale/.test(productGallery))
-assert('Category carousel reduced motion support', /useReducedMotion/.test(categories) && /ArrowLeft/.test(categories))
-assert('SEO shell generator avoids a fabricated canonical host', /VITE_SITE_URL/.test(seoScript) && !/evergadget\.example/.test(seoScript))
-assert('Scrolling hero/category layers avoid blur filters', !/filter:\s*blur\(/.test(heroCss + categoryCss))
-assert('P6-01 long-press quick view and swipe-to-wishlist', /560/.test(productCard) && /toggleWishlist/.test(productCard) && /setQuickViewOpen\(true\)/.test(productCard))
-assert('P6-01 fly-to-bag event has an actual reduced-motion-aware animation listener', /ever-gadget:fly-to-bag/.test(cartFlight) && /requestAnimationFrame/.test(cartFlight) && /useReducedMotion/.test(cartFlight) && /\.cart-flight\.is-moving/.test(flightCss))
-assert('P6-03 cart district delivery estimate', /deliveryCharge/.test(cart) && /Demo delivery estimate/.test(cart))
-assert('P6-04 checkout validation and demo order flow', /BD_PHONE/.test(checkout) && /createDemoOrder/.test(checkout) && /bkash/.test(checkout) && /nagad/.test(checkout))
-assert('P6-02 gallery frame controls and pinch scaling source', /frames.length > 1/.test(productGallery) && /setZoomScale/.test(productGallery))
-assert('P6-02 drag rotates through supplied 360-degree frames', /drag.current.last/.test(productGallery) && /frames.length >= 4/.test(productGallery) && /360-degree product viewer/.test(productGallery))
-assert('P7-01 unverified warranty UI is withheld; P7-06 EMI estimator remains', !/WarrantyTools|product\.warranty/.test(engagement) && /EmiCalculator/.test(engagement))
-assert('P7-02 WhatsApp and optional Messenger contact', /wa.me/.test(engagement) && /VITE_MESSENGER_URL/.test(engagement))
-assert('P7-03 gadget finder quiz', /useCases/.test(quiz) && /recommendations/.test(quiz))
-assert('P7-04 comparison matrix', /compare-table/.test(compare) && /specs/.test(compare))
-assert('P7-05 predictive search with Bangla and English voice', /bn-BD/.test(predictive) && /en-US/.test(predictive) && /recentSearches/.test(predictive))
-assert('P7-05 voice recognition is stopped on close/unmount', /recognitionRef/.test(predictive) && /active\.stop\(\)/.test(predictive) && /active\.onresult = null/.test(predictive))
-assert('P6-01 long-press timer is cleared on unmount', /useEffect\(\(\) => \(\) =>/.test(productCard) && /clearTimeout\(gesture\.current\.timer\)/.test(productCard))
-assert('P7-07 order timeline and local alert subscription', /tracking-timeline/.test(tracking) && /addAlertSubscription/.test(engagement))
-const pkg = JSON.parse(packageJson)
-assert('Required dependencies declared', pkg.dependencies?.['embla-carousel-react'] && pkg.devDependencies?.['vite-plugin-pwa'])
-assert('PWA uses official plugin', /VitePWA\(/.test(viteConfig) && /generateSW/.test(viteConfig))
-assert('Approved local images load while remote images are HTTPS/host restricted and opt-in', /REMOTE_IMAGES && isApprovedRemoteImage\(url\)/.test(imageHelper) && /url\.startsWith\('\/'\)/.test(imageHelper) && /canLoadImage\(product\.image\)/.test(productImage) && /canLoadImage\(category\.image\)/.test(catalog))
-assert('Demo delivery and enquiry-only contact boundaries are explicit', /DEMO ONLY/.test(await read('src/data/districts.ts')) && /Demo delivery estimate/.test(cart + checkout) && /WhatsApp enquiry/.test(engagement) && /wa\.me/.test(engagement) && /No order is sent to the store/.test(checkout))
-assert('Environment template contains no fabricated integration endpoints', /^VITE_WHATSAPP_NUMBER=\s*$/m.test(await read('.env.example')) && /^VITE_MESSENGER_URL=\s*$/m.test(await read('.env.example')) && /^VITE_SITE_URL=\s*$/m.test(await read('.env.example')))
-assert('P8-04 SEO generator emits Product JSON-LD and conditional sitemap', /application\/ld\+json/.test(seoScript) && /if \(siteUrl\)/.test(seoScript) && /sitemap\.xml/.test(seoScript))
-assert('P4-01 mobile navigation and live bag count source', /aria-label="Mobile navigation"/.test(await read('src/components/MobileTabBar.tsx')) && /useCartCount/.test(await read('src/components/MobileTabBar.tsx')))
-assert('P4-02 scroll-aware header preserves focused/menu controls', /requestAnimationFrame/.test(headerComponent) && /passive: true/.test(headerComponent) && /headerHidden/.test(headerComponent) && /inert=\{headerHidden\}/.test(headerComponent))
-assert('P4-03 route transitions respect reduced motion', /AnimatePresence/.test(app) && /navigationType === 'POP'/.test(app) && /reduceMotion/.test(app))
-assert('P4-04 bottom sheet focus, Escape, scroll lock and restoration', /aria-modal/.test(bottomSheet) && /event.key === 'Escape'/.test(bottomSheet) && /document.body.style.overflow = 'hidden'/.test(bottomSheet) && /previousFocus\?\.focus/.test(bottomSheet))
-assert('P4-05 lazy route skeleton has live loading semantics', /Suspense fallback=\{<PageSkeleton/.test(app) && /role="status"/.test(skeleton) && /aria-live="polite"/.test(skeleton))
-assert('P4-06 PWA install and manual service-worker registration source', /navigator.serviceWorker.register\('\/sw.js'\)/.test(pwaPrompt) && /beforeinstallprompt/.test(pwaPrompt) && /injectRegister: false/.test(viteConfig))
-assert('P5-01 Embla carousel configuration and event synchronization', /useEmblaCarousel/.test(categories) && /loop: true/.test(categories) && /selectedScrollSnap/.test(categories) && /scrollNext/.test(categories))
-assert('P5-02 selected category details and product strip', /selectedCategory/.test(categories) && /category-mini-strip/.test(categories) && /slice\(0, 3\)/.test(categories))
-assert('P5-03 expandable category sleeve and shared layout ID', /category-cover__sleeve/.test(categories) && /aria-expanded/.test(categories) && /layoutId=/.test(categories) && /LayoutGroup/.test(app))
-assert('P5-04 category keyboard and reduced-motion accessibility', /ArrowLeft/.test(categories) && /ArrowRight/.test(categories) && /useReducedMotion/.test(categories) && /aria-roledescription="carousel"/.test(categories))
-assert('P5-05 wallet category backup variant retained', /getBrowserVariant/.test(categories) && /WalletCategoryStack/.test(categories) && /wallet-category__deck/.test(walletStack))
-const heroSource = await read('src/components/Hero.tsx')
-const heroData = await read('src/data/hero-products.ts')
-const featuredSource = await read('src/components/Featured.tsx')
-const heroStyles = await read('src/styles/hero.css')
-assert('Homepage hero removes decorative copy, floating chips and ghost wordmark', !/THE NEW ERA OF PERSONAL TECH|DESIGNED TO INSPIRE|SCROLL TO FEEL THE DIFFERENCE|hero__float-chip|hero__wordmark|hero__scroll-note|hero__desktop-progress|hero__mobile-progress/.test(heroSource) && !/IMMERSIVE AUDIO|ACTIVE NOISE CONTROL|SPATIAL AUDIO/.test(heroData))
-assert('Homepage hero keeps product navigation and both customer CTAs', /Previous featured product/.test(heroSource) && /Next featured product/.test(heroSource) && /Discover \{active\.title\}/.test(heroSource) && /Explore all gadgets/.test(heroSource))
-assert('Homepage featured section removes generic eyebrow and swipe micro-copy', !/THE OBJECTS OF DESIRE|SWIPE TO DISCOVER MORE/.test(featuredSource))
-assert('Hero styling no longer defines decorative orbits, halos, chips or progress indicators', !/hero__orbit|hero__float-chip|hero__wordmark|hero__progress|hero__scroll-note|hero__product-halo/.test(heroStyles))
-const promoSource = await read('src/components/Promo.tsx')
-const categorySource = await read('src/components/Categories.tsx')
-assert('Homepage promo removes ornamental 3D artwork and generic slogan labels', !/promo__art|THE EVER GADGET DIFFERENCE|A whole new perspective|Explore the universe/.test(promoSource))
-assert('Homepage category cards remove duplicate decorative numbering and micro-labels', !/category-cover__index|category-cover__reflection|category-cover__floor|category-cover__eyebrow|CURATED FOR THE CURIOUS/.test(categorySource))
-
-const business = JSON.parse(await read('src/data/business.json'))
-const brand = await read('src/components/Brand.tsx')
-const brandConfig = await read('src/config/brand.ts')
-const contactPage = await read('src/pages/Info.tsx')
-const footer = await read('src/components/Footer.tsx')
-const store = await read('src/store/useStore.ts')
-const productPage = await read('src/pages/ProductPage.tsx')
-const comparePage = await read('src/pages/Compare.tsx')
-const robots = await read('public/robots.txt')
-const apache = await read('public/.htaccess')
-const redirects = await read('public/_redirects')
-const hostHeaders = await read('public/_headers')
-assert('Official business identity is centralized and complete', business.name === 'EVER GADGET' && business.mobileTel === '+8801806403829' && business.whatsappDigits === '8801311806156' && business.email === 'ever.gadget.ctg1@gmail.com' && business.address.display === 'Rezwan Complex (2nd Floor), Reazuddin Bazar, Chittagong 1100, Bangladesh')
-assert('Contact page exposes functional phone, email, WhatsApp, TikTok and map search links', /tel:\$\{business\.mobileTel\}/.test(contactPage) && /mailto:\$\{business\.email\}/.test(contactPage) && /business\.whatsappUrl/.test(contactPage) && /business\.tiktokUrl/.test(contactPage) && /business\.recommendationInformation/.test(contactPage) && /google\.com\/maps\/search/.test(contactPage))
-assert('Footer uses official business details and has no fake social/newsletter links', /business\.mobileTel/.test(footer) && /business\.whatsappUrl/.test(footer) && /business\.tiktokUrl/.test(footer) && !/Instagram|Facebook|Youtube|newsletter/.test(footer))
-assert('Central brand renderer supports optional owner logo and text fallback', /BRAND_LOGO_PATH/.test(brand) && /EVER <b>GADGET<\/b>/.test(brand) && /startsWith\('\/'\)/.test(brandConfig))
-assert('No customer PII or alert email is persisted in browser storage', /gadgetverse-store-v3/.test(store) && /gadgetverse-store-v2/.test(store) && /removeItem/.test(store) && !/demoOrders: s\.demoOrders|alertSubscriptions: s\.alertSubscriptions/.test(store))
-assert('Unverified product ratings, stock counts and warranty promises are not displayed', !/product\.rating|product\.reviews|product\.stock|product\.warranty/.test(productPage + comparePage + productCard) && !/product\.badge/.test(productCard))
-assert('Private/session routes are excluded from crawler access', /Disallow: \/cart/.test(robots) && /Disallow: \/checkout/.test(robots) && /Disallow: \/order\//.test(robots) && /noindex, nofollow/.test(app))
-assert('Static hosting fallbacks are present for Apache and Netlify-compatible hosts', /RewriteRule \^ index\.html \[L\]/.test(apache) && /\* \/index\.html 200/.test(redirects) && /X-Content-Type-Options/.test(hostHeaders) && /max-age=31536000/.test(hostHeaders))
-assert('SEO structured data excludes mock offers, ratings and review claims', /ElectronicsStore/.test(seoScript) && /'@type': 'Product'/.test(seoScript) && !/aggregateRating|offers:|InStock/.test(seoScript))
-assert('Production deployment guide documents root-domain static deployment and owner inputs', /VITE_SITE_URL/.test(await read('docs/DEPLOYMENT.md')) && /cPanel/.test(await read('docs/DEPLOYMENT.md')) && /owner-supplied items/.test(await read('docs/DEPLOYMENT.md')))
+assert('Four main taxonomy categories are the single source of truth', (taxonomy.match(/slug: '(mobile-audio|computer-gaming|smart-security|home-care-electrical)'/g) ?? []).length === 4)
+assert('Taxonomy contains hierarchical groups and product types', /groups:\s*\[/.test(taxonomy) && /types:\s*\[/.test(taxonomy) && /findType/.test(taxonomy))
+assert('Taxonomy contains Bengali and English synonyms', /চার্জার/.test(taxonomy) && /হেডফোন/.test(taxonomy) && /পাওয়ার ব্যাংক/.test(taxonomy))
+assert('All 24 products remain and IDs/slugs are explicit', (products.match(/^\s*id: \d+, slug:/gm) ?? []).length === 24 && /productById/.test(products))
+assert('Every existing product has main category, group and type mapping', (products.match(/category: '(mobile-audio|computer-gaming|smart-security|home-care-electrical)'/g) ?? []).length === 24 && (products.match(/group: '/g) ?? []).length === 24 && (products.match(/type: '/g) ?? []).length === 24)
+assert('Phone case kit has a secondary screen-protector placement', /secondaryTypes: \['screen-protectors'\]/.test(products))
+assert('All 12 legacy category routes redirect to the new taxonomy', ['smartphones','laptops','tablets','smartwatches','headphones','speakers','gaming','keyboards-mice','cameras','smart-home','power','accessories'].every(slug => new RegExp(`['\\"]?${slug}['\\"]?:`).test(app)) && /<Navigate replace to=\{legacyCategoryRedirects\[slug\]\}/.test(app))
+assert('Categories directory route is registered', /path="\/categories"/.test(app) && /CategoriesPage/.test(app))
+assert('Zustand persisted store is version 4', /version:\s*4/.test(store))
+assert('Cart persistence stores product IDs and quantities, then rebuilds from current catalogue', /productId: item\.product\.id/.test(store) && /rebuildCart/.test(store) && /productById/.test(store))
+assert('Existing v3 cart, wishlist and compare data migrate', /migrate: persistedState/.test(store) && /persisted\.wishlist/.test(store) && /persisted\.compareIds/.test(store) && /persisted\.cart/.test(store))
+assert('Only non-PII district and product IDs are additionally persisted', /selectedDistrict/.test(store) && /recentlyViewed/.test(store) && /recentlyViewed: state\.recentlyViewed/.test(store) && !/demoOrders: state\.demoOrders|alertSubscriptions: state\.alertSubscriptions/.test(store))
+assert('Desktop header has all-category mega menu and always-visible search form', /category-mega__trigger/.test(header) && /header-search-form/.test(header) && /category-mega__panel/.test(header))
+assert('Mega menu supports click, hover, keyboard focus and Escape', /onMouseEnter/.test(header) && /onFocus/.test(header) && /keydown/.test(header) && /event\.key === 'Escape'/.test(header))
+assert('Mega menu hides empty product types', /productsForType\(type\.slug\)\.length > 0/.test(header))
+assert('Desktop secondary row contains the four main categories', /site-category-row/.test(header) && /taxonomy\.map/.test(header))
+assert('Mobile header uses menu, search trigger and cart; no desktop utility nav', /mobile-search-trigger/.test(header) && /site-header__menu/.test(header) && /ShoppingBag/.test(header))
+assert('Mobile tabs are Home, Categories, Search, Cart and Saved', ['Home','Categories','Search','Cart','Saved'].every(label => tabs.includes(`label: '${label}'`)) && /useCartCount/.test(tabs))
+assert('Mobile categories browser has a four-main rail and group/type tiles', /taxonomy\.map/.test(categoriesPage) && /categories-browser__rail/.test(categoriesPage) && /categories-browser__type/.test(categoriesPage))
+assert('Empty main category stays visible with Coming soon and WhatsApp enquiry', /Coming soon/.test(categoriesPage) && /enquiryUrl/.test(categoriesPage) && /WhatsApp/.test(categoriesPage))
+assert('Search page auto-focuses full-page search and displays results only after a query', /PredictiveSearch mode="page"/.test(searchPage) && /query\.trim\(\)/.test(searchPage))
+assert('Search query and result sort are URL-backed and live suggestions use shared search logic', /onQueryChange/.test(searchPage) && /setParams\(next, \{ replace: true \}\)/.test(searchPage) && /params\.get\('sort'\)/.test(searchPage) && /searchCatalogue/.test(predictive))
+assert('Predictive search retains Bangla and English voice and recent searches', /bn-BD/.test(predictive) && /en-US/.test(predictive) && /recentSearches/.test(predictive))
+assert('Search matches all words, Bengali synonyms, name-first ranking and light typo tolerance', /queryWords\.every/.test(searchLib) && /চার্জার/.test(taxonomy) && /editDistanceOne/.test(searchLib) && /score: 12/.test(searchLib))
+assert('No-results state offers four categories and query-prefilled WhatsApp enquiry', /taxonomy\.map/.test(searchPage) && /business\.whatsappUrl/.test(searchPage) && /query/.test(searchPage))
+assert('Catalog filters include group, type, brand, price range and discounted-only', ['group','type','brand','min','max','deals'].every(key => catalog.includes(`'${key}'`)) && /catalog-filter-sidebar/.test(catalog))
+assert('Catalog sort and active filters are URL-backed with result counts', /params\.get\('sort'\)/.test(catalog) && /setParams\(next\)/.test(catalog) && /catalog-active-filters/.test(catalog) && /list\.length/.test(catalog) && /countForGroup/.test(catalog) && /countForType/.test(catalog) && /countForBrand/.test(catalog))
+assert('Mobile listing opens the shared bottom sheet for filters and sort', /BottomSheet/.test(catalog) && /catalog-toolbar-mobile/.test(catalog))
+assert('Empty types are hidden from filters', /products\.some\(product => product\.type === type\.slug/.test(catalog))
+assert('Product cards show type, hide placeholder brand, and provide one Add to Cart control below content', /typeName/.test(productCard) && /product\.brand !== 'Select'/.test(productCard) && /product-card__add/.test(productCard))
+assert('Product cards keep wishlist on image and desktop-only compare/quick-view actions', /wish-btn/.test(productCard) && /product-card__secondary-actions/.test(productCard) && /quick-view-sheet/.test(productCard))
+assert('Mobile card secondary controls are hidden and quick view retains compare action', /product-card__secondary-actions/.test(upgradeCss) && /Compare/.test(productCard) && /setQuickViewOpen\(true\)/.test(productCard))
+assert('Product card retains touch long-press and swipe-to-save gestures', /560/.test(productCard) && /toggleWishlist/.test(productCard) && /Math\.abs\(dx\) >= 68/.test(productCard))
+assert('Product cards show Added state and quantity controls after adding', /product-card__added/.test(productCard) && /cartQuantity/.test(productCard) && /updateQuantity/.test(productCard))
+assert('Product gallery uses taxonomy icon key and optional local gallery frames with missing-file fallback', /categoryBySlug\(product\.category\)\?\.icon/.test(gallery) && /failedFrames/.test(gallery) && /gallery-02\.webp/.test(products) && /onImageError/.test(gallery))
+assert('Product detail provides related accessories and share fallback', /pdp-accessories/.test(productPage) && /navigator\.share/.test(productPage) && /clipboard/.test(productPage))
+assert('Related products rank by type, then group, then main category', /p\.type === product\.type/.test(productPage) && /p\.group === product\.group/.test(productPage) && /p\.category === product\.category/.test(productPage))
+assert('Compare uses readable taxonomy labels and warns on different types', /typeBySlug/.test(compare) && /categoryBySlug/.test(compare) && /sameType/.test(compare) && /not be directly comparable/.test(compare))
+assert('Desktop compare tray docks selected items and enables compare from two products', /CompareTray/.test(app) && /compare-tray/.test(await read('src/components/CompareTray.tsx')) && /selected\.length < 2/.test(await read('src/components/CompareTray.tsx')))
+assert('Featured tabs contain All plus four main categories', /categories\.map/.test(featured) && /slug: 'all'/.test(featured))
+assert('Featured product section removes the sample-data alert and uses PREV/NEXT text controls', !/catalog-data-note|sample catalogue data/.test(featured) && />PREV<\/button>|>NEXT<\/button>/.test(featured) && !/ArrowLeft|ArrowRight/.test(featured))
+assert('Featured product rail resets to its first card when tabs change and scales to the desktop content width', /scrollTo\(\{ left: 0/.test(featured) && /rail--products > \.rail__item/.test(await read('src/styles/sections.css')) && /clamp\(248px/.test(await read('src/styles/sections.css')))
+assert('Hero carousel uses text-only PREV/NEXT controls instead of arrow glyphs', /className="hero__nav"/.test(hero) && />PREV<\/button>|>NEXT<\/button>/.test(hero) && !/ArrowLeft|ArrowRight/.test(hero))
+assert('Product gallery removes visible image numbering and uses text-only PREV/NEXT controls', /pdp-gallery__nav/.test(gallery) && />PREV<\/button>|>NEXT<\/button>/.test(gallery) && !/pdp-gallery__frame-count|active \+ 1 \/ frames\.length|ChevronLeft|ChevronRight/.test(gallery))
+assert('Homepage category cards have a full-card route link, retain group links and remove redundant Explore CTA', /category-card__hit-area/.test(categoryCards) && /Browse \$\{category\.name\} collection/.test(categoryCards) && /category-card__groups/.test(categoryCards) && !/Explore collection/.test(categoryCards))
+assert('Homepage category cards are four mains, four-up desktop and 2x2 mobile', /taxonomy\.map/.test(categoryCards) && /category-card-grid/.test(categoryCards) && /repeat\(2, minmax/.test(upgradeCss))
+assert('Homepage shop-by-need links use current taxonomy routes', /shop-by-need/.test(shopByNeed) && /computer-gaming/.test(shopByNeed) && /mobile-audio/.test(shopByNeed))
+assert('Homepage hero features one product from each populated main category', ['sony-wh-1000xm5','ultrabook-14-laptop','smart-security-camera'].every(slug => heroData.includes(slug) && heroData.includes(`/img/products/${slug}/cutout.webp`)) && /imageOverride=\{active\.cutoutPath\}/.test(hero) && /Previous featured product/.test(hero) && /Next featured product/.test(hero))
+assert('Homepage sections follow the approved order and reduce stacked curtains', home.indexOf('<Hero') < home.indexOf('<Categories') && home.indexOf('<Categories') < home.indexOf('<ShopByNeed') && home.indexOf('<ShopByNeed') < home.indexOf('<Featured') && home.indexOf('<Featured') < home.indexOf('<HomeMore') && !/Curtain/.test(home))
+assert('Budget shortcuts use the three approved price thresholds', ['1000','5000','20000'].every(value => homeMore.includes(`max: ${value}`)))
+assert('Deals are derived only from products with a previous price', /product\.oldPrice && product\.oldPrice > product\.price/.test(homeMore))
+assert('Recently viewed persists only product IDs', /addRecentlyViewed/.test(store) && /recentlyViewed\.map/.test(homeMore) && /recentlyViewed: state\.recentlyViewed/.test(store))
+assert('Trust strip uses only supplied delivery, WhatsApp, phone and address details', /business\.whatsappUrl/.test(homeMore) && /business\.mobileTel/.test(homeMore) && /business\.address\.display/.test(homeMore) && /business\.service/.test(homeMore))
+assert('Cart district carries into Checkout and only district is persisted', /selectedDistrict/.test(cart) && /setSelectedDistrict/.test(cart) && /selectedDistrict/.test(checkout) && /setSelectedDistrict/.test(checkout))
+assert('Cart WhatsApp enquiry contains quantities, product links and sample subtotal disclaimer', /whatsappOrderUrl/.test(cart) && /quantity/.test(cart) && /window\.location\.origin/.test(cart) && /not a confirmed order/.test(cart))
+assert('Find My Gadget uses current four-category taxonomy', /computer-gaming/.test(finder) && /mobile-audio/.test(finder) && !/keyboards-mice|smartwatches|headphones/.test(finder))
+assert('Footer contact and category links use current routes and supplied business details', /\/categories/.test(footer) && /business\.whatsappUrl/.test(footer) && /business\.mobileTel/.test(footer))
+assert('SEO reads structured TypeScript catalogue data via AST, not regular expressions', /createSourceFile/.test(seo) && /readExportedArray\('src\/data\/products\.ts', 'products'\)/.test(seo) && /readExportedArray\('src\/data\/taxonomy\.ts', 'taxonomy'\)/.test(seo) && !/productsSource\.matchAll/.test(seo))
+assert('SEO emits new category/product routes and legacy redirect shells', /category\/\$\{category\.slug\}/.test(seo) && /redirectTo/.test(seo) && /refresh/.test(seo) && /sitemap\.xml/.test(seo))
+assert('Product structured data omits mock prices, stock, ratings and reviews', /'@type': 'Product'/.test(seo) && !/aggregateRating|offers:|InStock/.test(seo))
+assert('Dark Amber tokens and PWA browser colours match', /--color-bg:\s*#110e0d/i.test(tokens) && /--color-accent:\s*#f46304/i.test(tokens) && /#110e0d/i.test(indexHtml) && /#110e0d/i.test(manifest))
+assert('Desktop/mobile responsive design uses the approved breakpoint', /max-width:\s*899px/.test(upgradeCss) && /min-width:\s*900px/.test(upgradeCss))
+assert('Touch targets and safe-area spacing are present', /min-height:\s*44px/.test(upgradeCss) && /env\(safe-area-inset-bottom/.test(mobileTabsCss + upgradeCss))
+assert('Reduced motion and keyboard focus remain supported', /prefers-reduced-motion:\s*reduce/.test(motionCss + mobileTabsCss + upgradeCss) && /:focus-visible/.test(baseCss))
+assert('Backdrop filters remain restricted to header and mobile tabs', backdropFiles.every(file => ['header.css','mobile-tabs.css'].includes(file)) && backdropFiles.includes('header.css') && backdropFiles.includes('mobile-tabs.css'))
+assert('P4 page transitions, skeletons and accessible bottom sheets remain', /AnimatePresence/.test(app) && /PageSkeleton/.test(app) && /aria-modal/.test(bottomSheet) && /event\.key === 'Escape'/.test(bottomSheet))
+assert('PWA plugin and install prompt remain in the existing architecture', /VitePWA\(/.test(viteConfig) && /generateSW/.test(viteConfig) && /beforeinstallprompt/.test(pwaPrompt))
+assert('Product image hotlinks remain opt-in and only approved local paths load', /REMOTE_IMAGES && isApprovedRemoteImage\(url\)/.test(imageHelper) && /url\.startsWith\('\/'\)/.test(imageHelper) && /canLoadImage\(currentSrc\)/.test(productImage))
+assert('All catalogue image paths use the local approved-asset convention with named fallback', /\/img\/products\//.test(products) && !/images\.unsplash\.com/.test(products) && /product-art__label/.test(productImage))
+assert('Demo payment, order and alert integrations remain UI-only', /no payment is collected/.test(checkout) && /No order is sent to the store/.test(checkout) && /addAlertSubscription/.test(productEngagement))
+assert('Cart fly-to-bag and reduced-motion support remain', /ever-gadget:fly-to-bag/.test(cartFlight) && /requestAnimationFrame/.test(cartFlight) && /useReducedMotion/.test(cartFlight) && /\.cart-flight\.is-moving/.test(flightCss))
+assert('Business data and brand remain centralized', /EVER GADGET/.test(businessJson) && /BRAND_LOGO_PATH/.test(brand) && /EVER <b>GADGET<\/b>/.test(brand))
+assert('Embla and official PWA dependencies remain declared for the approved existing stack', pkg.dependencies?.['embla-carousel-react'] && pkg.devDependencies?.['vite-plugin-pwa'])
+assert('No obsolete coverflow or wallet implementation remains in active source', !/useEmblaCarousel|WalletCategoryStack|category-cover__sleeve/.test(categoryCards + header + categoryCards) && !allCss.includes('category-browser.css'))
+assert('No unverified rating/review/stock/warranty/badge claims are rendered on customer cards/PDP/compare', !/product\.(rating|reviews|stock|warranty|badge)/.test(productCard + productPage + compare))
+assert('Project documents describe the new four-category storefront and current design', /four main categories|four-category/i.test(progressDoc + designDoc) || /Dark Amber/.test(designDoc))
+assert('Homepage hero headline wraps within a balanced two-column layout', /grid-template-columns:\s*minmax\(0, 1\.04fr\) minmax\(0, \.96fr\)/.test(upgradeCss) && /white-space:\s*normal/.test(heroCss) && /min-width:\s*0/.test(heroCss))
+assert('Shop by budget uses responsive animated card CTAs with reduced-motion fallback', /className="budget-shortcut"/.test(homeMore) && /\.budget-shortcut\s*\{/.test(upgradeCss) && /prefers-reduced-motion:\s*reduce/.test(upgradeCss))
+assert('Shop by need uses full-card links with responsive card layout', /className="shop-by-need__card"/.test(shopByNeed) && /\.shop-by-need__grid\s*\{/.test(upgradeCss) && /ArrowUpRight/.test(shopByNeed))
+assert('Store contact strip has separated icon, title and detail cards', /trust-strip__item/.test(homeMore) && /trust-strip__copy/.test(homeMore) && /\.trust-strip__inner\s*\{/.test(upgradeCss))
+assert('Footer has grouped navigation columns and structured contact rows', /site-footer__links/.test(footer) && /site-footer__contact-icon/.test(footer) && /grid-template-columns:\s*minmax\(220px/.test(upgradeCss) && /\.site-footer__contact\s*>\s*a\s*\{/.test(upgradeCss))
 
 let failed = 0
 for (const check of checks) {

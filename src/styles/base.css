@@ -51,7 +51,7 @@ h2 span, h1 span { color: var(--color-accent-soft); }
   transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast), border-color var(--dur-fast), box-shadow var(--dur);
 }
 .btn:active { transform: scale(0.97); }
-.btn-primary { background: linear-gradient(135deg, var(--color-accent), var(--color-primary)); color: var(--color-accent-ink); }
+.btn-primary { background: linear-gradient(135deg, var(--color-accent), var(--color-accent-soft)); color: var(--color-accent-ink); }
 .btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, var(--color-accent-soft), var(--color-accent)); box-shadow: var(--shadow-glow); }
 .btn-ghost { border-color: var(--color-line-strong); }
 .btn-ghost:hover:not(:disabled) { border-color: var(--color-text); }
@@ -80,7 +80,7 @@ h2 span, h1 span { color: var(--color-accent-soft); }
   transition: all var(--dur-fast);
 }
 .chips button:hover, .chips a:hover { color: var(--color-text); border-color: var(--color-line-strong); }
-.chips .is-active { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
+.chips .is-active { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
 .chips--scroll { overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 .chips--scroll::-webkit-scrollbar { display: none; }
 
@@ -93,12 +93,14 @@ h2 span, h1 span { color: var(--color-accent-soft); }
 }
 .rail::-webkit-scrollbar { display: none; }
 .rail > * { scroll-snap-align: start; flex: none; }
-.rail-controls { display: none; gap: 8px; }
+.rail-controls { display: none; align-items: center; gap: 22px; }
 .rail-controls button {
-  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
-  border: 1px solid var(--color-line-strong); transition: all var(--dur-fast);
+  min-height: 36px; padding: 6px 0; border-bottom: 1px solid transparent;
+  color: var(--color-text-dim); font-size: 10px; font-weight: 800; letter-spacing: .14em;
+  transition: color var(--dur-fast), border-color var(--dur-fast);
 }
-.rail-controls button:hover { background: var(--color-text); color: var(--color-bg); }
+.rail-controls button:hover { color: var(--color-accent-soft); border-color: var(--color-accent-soft); }
+.rail-controls button:disabled { opacity: .35; cursor: not-allowed; }
 @media (hover: hover) and (min-width: 768px) { .rail-controls { display: flex; } }
 
 .swipe-hint { display: flex; align-items: center; gap: 12px; font-size: 10px; letter-spacing: 0.2em; color: var(--color-muted); font-weight: 700; }

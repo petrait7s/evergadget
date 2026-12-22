@@ -1,27 +1,29 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Sparkles } from 'lucide-react'
 import { products } from '../data/products'
 import ProductCard from '../components/ProductCard'
 
 const useCases = [
-  { id: 'work', label: 'Work & productivity', categories: ['laptops', 'tablets', 'keyboards-mice'] },
-  { id: 'audio', label: 'Music & entertainment', categories: ['headphones', 'speakers'] },
-  { id: 'fitness', label: 'Fitness & everyday life', categories: ['smartwatches', 'smartphones'] },
-  { id: 'gaming', label: 'Gaming', categories: ['gaming', 'headphones', 'keyboards-mice'] },
-  { id: 'create', label: 'Photography & creation', categories: ['cameras', 'smartphones', 'laptops'] },
-  { id: 'home', label: 'A smarter home', categories: ['smart-home', 'power', 'accessories'] },
+  { id: 'work', label: 'Work & productivity', categories: ['computer-gaming', 'mobile-audio'] },
+  { id: 'audio', label: 'Music & entertainment', categories: ['mobile-audio'] },
+  { id: 'fitness', label: 'Fitness & everyday life', categories: ['smart-security', 'mobile-audio'] },
+  { id: 'gaming', label: 'Gaming', categories: ['computer-gaming'] },
+  { id: 'create', label: 'Photography & creation', categories: ['smart-security', 'mobile-audio', 'computer-gaming'] },
+  { id: 'home', label: 'A smarter home', categories: ['smart-security', 'home-care-electrical', 'mobile-audio'] },
 ]
 const budgets = [{ label: 'Under ৳5,000', max: 5000 }, { label: '৳5,000–৳20,000', max: 20000 }, { label: '৳20,000–৳60,000', max: 60000 }, { label: '৳60,000–৳120,000', max: 120000 }, { label: '৳120,000+', max: Infinity }]
 
 export default function FindGadget() {
+  const [params] = useSearchParams()
+  const preset = params.get('use') ?? 'work'
   const [budget, setBudget] = useState(60000)
-  const [useCase, setUseCase] = useState('work')
+  const [useCase, setUseCase] = useState(useCases.some(item => item.id === preset) ? preset : 'work')
   const [brand, setBrand] = useState('Any brand')
   const [show, setShow] = useState(false)
   const selectedCase = useCases.find(item => item.id === useCase) ?? useCases[0]
   const recommendations = useMemo(() => products.filter(product => product.price <= budget && selectedCase.categories.includes(product.category) && (brand === 'Any brand' || product.brand.toLowerCase() === brand.toLowerCase())).sort((a, b) => a.price - b.price).slice(0, 4), [budget, selectedCase, brand])
-  const brands = ['Any brand', ...Array.from(new Set(products.map(product => product.brand))).sort()]
+  const brands = ['Any brand', ...Array.from(new Set(products.map(product => product.brand).filter(value => value !== 'Select'))).sort()]
   return <main className="page container find-gadget-page">
     <header className="page-head"><p className="eyebrow"><span className="eyebrow__line" /> PERSONAL GADGET GUIDE</p><h1>Find your <span>gadget.</span></h1><p>Three quick choices to narrow down the catalogue.</p></header>
     <div className="quiz-card">

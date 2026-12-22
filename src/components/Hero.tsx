@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, ArrowUpRight, ArrowDown } from 'lucide-react'
+import { ArrowUpRight, ArrowDown } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { heroSlides } from '../data/hero-products'
 import { products } from '../data/products'
@@ -36,7 +36,7 @@ export default function Hero() {
             <Link to={`/product/${active.productSlug}`} className="btn btn-primary">
               Discover {active.title} <ArrowUpRight size={18} />
             </Link>
-            <Link to="/#categories" className="btn btn-ghost">
+            <Link to="/categories" className="btn btn-ghost">
               Explore all gadgets <ArrowDown size={16} />
             </Link>
           </div>
@@ -50,28 +50,24 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.38, ease: 'easeOut' }}
           >
-            {product ? <ProductImage product={product} sizes="(max-width: 899px) 90vw, 48vw" eager /> : null}
+            {product ? <ProductImage product={product} imageOverride={active.cutoutPath} sizes="(max-width: 899px) 90vw, 48vw" eager /> : null}
             <div className="hero__visual-caption">{active.title}</div>
           </motion.div>
           <div className="hero__controls" aria-label="Featured product controls">
             <button
               type="button"
-              className="icon-btn icon-btn--bordered"
+              className="hero__nav"
               aria-label="Previous featured product"
               onClick={() => moveToSlide(activeIndex - 1)}
               disabled={activeIndex === 0}
-            >
-              <ArrowLeft size={18} />
-            </button>
+            >PREV</button>
             <button
               type="button"
-              className="icon-btn icon-btn--bordered"
+              className="hero__nav"
               aria-label="Next featured product"
               onClick={() => moveToSlide(activeIndex + 1)}
               disabled={activeIndex === heroSlides.length - 1}
-            >
-              <ArrowRight size={18} />
-            </button>
+            >NEXT</button>
           </div>
         </div>
       </div>

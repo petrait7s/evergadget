@@ -1,46 +1,50 @@
-# EVER GADGET — Approved Asset Checklist (r13)
+# EVER GADGET — Approved Asset Checklist (r17 storefront upgrade)
 
-**Purpose:** close P1-08 product photography, P3-01 hero cutouts, and P6-02 multi-angle product galleries without introducing unapproved stock or synthetic product imagery.
+**Purpose:** close P1-08 product photography and P3-01 hero cutout assets without introducing unapproved stock, synthetic or remote product imagery.
 
 ## Asset rules
-- Only use product images supplied or approved by the store/brand owner. Do not use random stock images, generated product cutouts, or remote hotlinks as final product assets.
-- Product photography: WebP preferred (AVIF acceptable if the delivery pipeline and browser support are validated); square 1:1 composition; minimum 1600 × 1600 px, recommended 2000 × 2000 px; sRGB; consistent lighting, white/neutral studio background, accurate colour and model identity. Background transparency is **not** required for ordinary catalogue/gallery photographs.
-- Hero cutouts: transparent WebP or PNG with a real alpha channel; minimum 1600 px long edge, recommended 2000–2400 px square canvas; full product visible with safe transparent padding; no checkerboard baked into the pixels, shadow/background can be separate only if approved.
-- Multi-angle gallery: 4–8 distinct, approved views per product, including the primary view; identical crop/canvas, scale, orientation and lighting across frames. Name in sequence. These are discrete angle steps, not a claim of a smooth high-frame-count 360° spin.
-- Category covers: WebP/AVIF, portrait 4:5, recommended 1200 × 1500 px; no transparency; composition must leave room for the existing overlay/title. Category icons remain the fallback when no approved cover exists.
-- Preserve brand/trademark accuracy. Include source, licence/approval owner, product SKU/model, and approval date in the asset handoff.
+- Use only product photos supplied or approved by the store/brand owner. No random stock images, generated cutouts or remote hotlinks are final assets.
+- Product/gallery photography: WebP preferred (AVIF only after delivery/browser support is verified); square 1:1; minimum 1600 × 1600 px, recommended 2000 × 2000 px; sRGB; accurate model/colour; consistent studio lighting. Transparency is not required.
+- Hero cutouts: transparent WebP or PNG with a real alpha channel; recommended 2000 × 2000 px, full product visible with transparent padding; no baked checkerboard. No cutout is currently supplied.
+- Each product needs 4–8 distinct approved views total: `primary.webp` plus 3–7 additional views. Keep identical scale, crop, orientation and lighting. These are discrete angles, not a promise of smooth high-frame-rate 360° video.
+- The source uses `/img/products/<product-slug>/primary.webp` and `gallery-02.webp` through `gallery-08.webp`. If a file is absent, the UI intentionally falls back to a labelled category placeholder.
+- Category cards use the first available product image in the relevant main category; separate category-cover assets are not currently required.
+- Record image source, licence/approval owner, exact model/SKU and approval date. Preserve trademark accuracy.
 
 ## Product primary images and 4–8-view galleries
-Each row requires one `primary.webp` plus 3–7 additional approved angles (`gallery-02.webp` through `gallery-08.webp`) for **4–8 total views**. All 24 current mock catalogue records need real product-specific assets before the catalogue can be considered production-ready. Source audit: 8 products currently contain remote Unsplash primary-image URLs (disabled by default) and 16 have empty primary-image fields; none is an approved self-hosted final asset. This checklist therefore requires 24 approved primary images plus 3–7 additional angles each (96–192 total unique gallery views across the catalogue).
 
-| # | Product | Category | Required asset directory | Hero cutout |
-|---:|---|---|---|---|
-| 1 | AirPods Pro 2nd Gen | headphones | `public/img/products/airpods-pro-2nd-gen/` | **Yes** |
-| 2 | Apple Watch Ultra | smartwatches | `public/img/products/apple-watch-ultra/` | **Yes** |
-| 3 | Sony WH-1000XM5 | headphones | `public/img/products/sony-wh-1000xm5/` | **Yes** |
-| 4 | Premium Camera | cameras | `public/img/products/premium-camera/` | No |
-| 5 | Mechanical Keyboard | keyboards-mice | `public/img/products/mechanical-keyboard/` | No |
-| 6 | Smartphone Pro | smartphones | `public/img/products/smartphone-pro/` | **Yes** |
-| 7 | Portable Speaker | speakers | `public/img/products/portable-speaker/` | No |
-| 8 | Gaming Controller | gaming | `public/img/products/gaming-controller/` | No |
-| 9 | Ultrabook 14 Laptop | laptops | `public/img/products/ultrabook-14-laptop/` | No |
-| 10 | Creator Laptop 16 | laptops | `public/img/products/creator-laptop-16/` | No |
-| 11 | Tablet 11 | tablets | `public/img/products/tablet-11/` | No |
-| 12 | Tablet Pro 13 | tablets | `public/img/products/tablet-pro-13/` | No |
-| 13 | Fitness Band | smartwatches | `public/img/products/fitness-band/` | No |
-| 14 | True Wireless Earbuds Lite | headphones | `public/img/products/true-wireless-earbuds-lite/` | No |
-| 15 | Bluetooth Soundbar | speakers | `public/img/products/bluetooth-soundbar/` | No |
-| 16 | Gaming Headset | gaming | `public/img/products/gaming-headset/` | No |
-| 17 | Wireless Mouse | keyboards-mice | `public/img/products/wireless-mouse/` | No |
-| 18 | Action Camera 4K | cameras | `public/img/products/action-camera-4k/` | No |
-| 19 | Smart Plug 2-Pack | smart-home | `public/img/products/smart-plug-2-pack/` | No |
-| 20 | Smart Security Camera | smart-home | `public/img/products/smart-security-camera/` | No |
-| 21 | 20000mAh Power Bank | power | `public/img/products/20000mah-power-bank/` | No |
-| 22 | 65W GaN Charger | power | `public/img/products/65w-gan-charger/` | No |
-| 23 | Braided USB-C Cable | accessories | `public/img/products/braided-usb-c-cable/` | No |
-| 24 | Phone Case & Screen Guard Kit | accessories | `public/img/products/phone-case-screen-guard-kit/` | No |
+All 24 current mock catalogue records require approved local product photography before production. Each product needs one primary image plus at least three additional unique gallery views (4 total minimum; 8 maximum). That is **24 primary images plus 72–168 additional views (96–192 total image files)**.
 
-### Exact gallery filenames (each product)
+| # | Product | Main category | Group | Product type | Asset directory |
+|---:|---|---|---|---|---|
+| 1 | AirPods Pro 2nd Gen | Mobile & Audio | Earphones & Headphones | TWS Earbuds | `public/img/products/airpods-pro-2nd-gen/` |
+| 2 | Apple Watch Ultra | Smart Devices & Security | Wearables | Smart Watches | `public/img/products/apple-watch-ultra/` |
+| 3 | Sony WH-1000XM5 | Mobile & Audio | Earphones & Headphones | Wireless Headphones | `public/img/products/sony-wh-1000xm5/` |
+| 4 | Premium Camera | Smart Devices & Security | Cameras | Digital & Action Cameras* | `public/img/products/premium-camera/` |
+| 5 | Mechanical Keyboard | Computer & Gaming | Input & Peripherals | Keyboard & Mouse | `public/img/products/mechanical-keyboard/` |
+| 6 | Smartphone Pro | Mobile & Audio | Phones & Tablets | Smartphones* | `public/img/products/smartphone-pro/` |
+| 7 | Portable Speaker | Mobile & Audio | Speakers & Microphones | Bluetooth Speakers | `public/img/products/portable-speaker/` |
+| 8 | Gaming Controller | Computer & Gaming | Gaming Gear | Gaming Controllers | `public/img/products/gaming-controller/` |
+| 9 | Ultrabook 14 Laptop | Computer & Gaming | Computers | Laptops* | `public/img/products/ultrabook-14-laptop/` |
+| 10 | Creator Laptop 16 | Computer & Gaming | Computers | Laptops* | `public/img/products/creator-laptop-16/` |
+| 11 | Tablet 11 | Mobile & Audio | Phones & Tablets | Tablets* | `public/img/products/tablet-11/` |
+| 12 | Tablet Pro 13 | Mobile & Audio | Phones & Tablets | Tablets* | `public/img/products/tablet-pro-13/` |
+| 13 | Fitness Band | Smart Devices & Security | Wearables | Smart Bands | `public/img/products/fitness-band/` |
+| 14 | True Wireless Earbuds Lite | Mobile & Audio | Earphones & Headphones | TWS Earbuds | `public/img/products/true-wireless-earbuds-lite/` |
+| 15 | Bluetooth Soundbar | Mobile & Audio | Speakers & Microphones | Soundbars* | `public/img/products/bluetooth-soundbar/` |
+| 16 | Gaming Headset | Computer & Gaming | Gaming Gear | Gaming Headphones | `public/img/products/gaming-headset/` |
+| 17 | Wireless Mouse | Computer & Gaming | Input & Peripherals | Keyboard & Mouse | `public/img/products/wireless-mouse/` |
+| 18 | Action Camera 4K | Smart Devices & Security | Cameras | Digital & Action Cameras* | `public/img/products/action-camera-4k/` |
+| 19 | Smart Plug 2-Pack | Smart Devices & Security | Smart Home | Smart Home Devices | `public/img/products/smart-plug-2-pack/` |
+| 20 | Smart Security Camera | Smart Devices & Security | Security & Surveillance | Wi-Fi Cameras | `public/img/products/smart-security-camera/` |
+| 21 | 20000mAh Power Bank | Mobile & Audio | Charging & Power | Power Banks | `public/img/products/20000mah-power-bank/` |
+| 22 | 65W GaN Charger | Mobile & Audio | Charging & Power | Chargers & Adapters | `public/img/products/65w-gan-charger/` |
+| 23 | Braided USB-C Cable | Mobile & Audio | Charging & Power | Data Cables | `public/img/products/braided-usb-c-cable/` |
+| 24 | Phone Case & Screen Guard Kit | Mobile & Audio | Protection & Holders | Phone Cases & Covers; secondary: Screen Protectors | `public/img/products/phone-case-screen-guard-kit/` |
+
+\* The supplied specification marks Smartphones, Tablets, Laptops, Soundbars and Digital & Action Cameras as present in the code but not in the owner's product list. Keep these existing products to avoid losing catalogue items; owner confirmation is still required.
+
+### Exact filenames for each product
 ```text
 public/img/products/<product-slug>/
   primary.webp
@@ -51,50 +55,41 @@ public/img/products/<product-slug>/
   gallery-06.webp   # optional
   gallery-07.webp   # optional
   gallery-08.webp   # optional
-  cutout.webp       # required only for the four hero products below
+  cutout.webp       # only for the three current hero products below
 ```
-`primary.webp` is one of the 4–8 total views. Add at least three additional unique views. The source model currently combines `product.image` and `product.gallery` and de-duplicates identical paths.
+`primary.webp` counts as one of the 4–8 gallery views. Current source paths are local and remote image loading remains opt-in. Missing local files show the product-name placeholder rather than a broken image.
 
 ## P3-01 transparent hero cutouts
-| Product / hero slide | Current hero slide ID | Required path | Format | Canvas / alpha |
+The r17 homepage hero features one product from each currently populated main category. The fourth main category has no catalogue products and remains “Coming soon”.
+
+| Product / slide | Main category | Required path | Format | Canvas / alpha |
 |---|---|---|---|---|
-| AirPods Pro 2nd Gen | `audio` | `public/img/products/airpods-pro-2nd-gen/cutout.webp` | Transparent WebP or PNG | 2000 × 2000 px recommended; true alpha required |
-| Apple Watch Ultra | `watch` | `public/img/products/apple-watch-ultra/cutout.webp` | Transparent WebP or PNG | 2000 × 2000 px recommended; true alpha required |
-| Smartphone Pro | `phone` | `public/img/products/smartphone-pro/cutout.webp` | Transparent WebP or PNG | 2000 × 2000 px recommended; true alpha required |
-| Sony WH-1000XM5 | `headphones` | `public/img/products/sony-wh-1000xm5/cutout.webp` | Transparent WebP or PNG | 2000 × 2000 px recommended; true alpha required |
+| Sony WH-1000XM5 | Mobile & Audio | `public/img/products/sony-wh-1000xm5/cutout.webp` | Transparent WebP or PNG | 2000 × 2000 px recommended; true alpha |
+| Ultrabook 14 Laptop | Computer & Gaming | `public/img/products/ultrabook-14-laptop/cutout.webp` | Transparent WebP or PNG | 2000 × 2000 px recommended; true alpha |
+| Smart Security Camera | Smart Devices & Security | `public/img/products/smart-security-camera/cutout.webp` | Transparent WebP or PNG | 2000 × 2000 px recommended; true alpha |
 
-All four current `heroSlides` entries have empty `image` values and render CSS/icon artwork. Do not fill these paths until the matching approved cutout is received. P3-06 GLB models are optional/deferred and are not required to close the current cutout work.
+No hero cutout is currently supplied. The homepage uses the local product-image path and a named placeholder until owner-approved imagery arrives. P3-06 GLB models remain optional/deferred.
 
-## Category cover replacements
-The following seven categories currently have remote Unsplash image references in `src/data/products.ts`. Remote images are disabled by default. Supply approved local cover replacements if photographic category covers are part of the final approved asset set; the remaining five categories currently use icon fallbacks and do not block core category navigation.
-
-| Category | Required path | Recommended format / dimensions | Transparency |
-|---|---|---|---|
-| Smartphones | `public/img/categories/smartphones.webp` | WebP/AVIF, 1200 × 1500 px, 4:5 portrait | No |
-| Smartwatches | `public/img/categories/smartwatches.webp` | WebP/AVIF, 1200 × 1500 px, 4:5 portrait | No |
-| Headphones & Earbuds | `public/img/categories/headphones.webp` | WebP/AVIF, 1200 × 1500 px, 4:5 portrait | No |
-| Speakers & Audio | `public/img/categories/speakers.webp` | WebP/AVIF, 1200 × 1500 px, 4:5 portrait | No |
-| Gaming Accessories | `public/img/categories/gaming.webp` | WebP/AVIF, 1200 × 1500 px, 4:5 portrait | No |
-| Keyboards & Mice | `public/img/categories/keyboards-mice.webp` | WebP/AVIF, 1200 × 1500 px, 4:5 portrait | No |
-| Cameras | `public/img/categories/cameras.webp` | WebP/AVIF, 1200 × 1500 px, 4:5 portrait | No |
+## Taxonomy / owner decisions
+- The approved storefront implementation uses four main categories: Mobile & Audio; Computer & Gaming; Smart Devices & Security; Home, Personal Care & Electrical.
+- The separate owner business list is described as having nine main categories and 52 product types, but that nine-category source list was not present in the supplied source archive. The four-category brief as written enumerates **55 distinct product-type entries**, not 52. Confirm the intended owner master list/count before treating taxonomy naming as final.
+- The five starred types above should be confirmed by the owner because they are not in the owner's product list as described in the brief.
+- Home, Personal Care & Electrical has no products in the current 24-item catalogue and is intentionally displayed as Coming Soon with a WhatsApp enquiry path.
 
 ## Intake / acceptance checklist
-- [ ] Store/brand owner confirms the exact product model and approves every image.
-- [ ] Product name, SKU/model, image source, licence/approval and approval date are recorded.
-- [ ] Product primary image is at least 1600 × 1600 px, sRGB, accurate, and has no baked-in checkerboard/watermark.
-- [ ] Every product has 4–8 unique gallery views, consistently framed and numbered.
-- [ ] Four featured hero products have true-alpha transparent cutouts.
-- [ ] Seven category-cover replacements are approved, or the existing icon fallback is explicitly accepted.
-- [ ] Paths match the documented directory/file names and load locally with `VITE_REMOTE_IMAGES=false`.
-- [ ] Build, browser image loading, responsive crop, alt text and file-size checks pass after assets are integrated.
-
-**Current intake status (r13):** no approved product primary photos, cutouts, gallery angles, or category cover replacements are present in the r12 archive. No image assets have been fabricated or substituted.
-
+- [ ] Owner confirms exact product model/SKU and approves each image.
+- [ ] Image source, licence/approval and date are recorded.
+- [ ] All 24 products have one accurate 1600 × 1600 px or larger primary image.
+- [ ] Every product has 4–8 unique, consistently framed gallery views.
+- [ ] Three current hero products have true-alpha transparent cutouts.
+- [ ] The four-category taxonomy and five starred types are confirmed against the owner's master list.
+- [ ] Local paths match the documented names and load with `VITE_REMOTE_IMAGES=false`.
+- [ ] Browser image loading, responsive crop, alt text and file-size checks pass after assets are supplied.
 
 ## Official brand logo and application icon
 The business owner will supply the official EVER GADGET logo later. No replacement logo is designed or bundled.
 - Preferred source: SVG with a clean viewBox and transparent background; provide PNG/WebP transparent exports if needed.
-- Recommended source dimensions for raster fallback: at least 1200 px wide; true alpha; sRGB.
-- Place the approved file under `public/img/brand/` and set `VITE_BRAND_LOGO_PATH` to its root-relative path (for example `/img/brand/official-logo.svg`).
-- Header and footer share `src/components/Brand.tsx`; do not hardcode logo images in other components.
-- Replace the neutral favicon and PWA icon placeholders only after the owner approves official icon artwork and platform-safe exports (192×192, 512×512, maskable 512×512 and 180×180 Apple touch icon).
+- Recommended raster fallback: at least 1200 px wide; true alpha; sRGB.
+- Place the approved file under `public/img/brand/` and set `VITE_BRAND_LOGO_PATH` to its root-relative path.
+- Header and footer share `src/components/Brand.tsx`; do not hardcode logo images elsewhere.
+- Replace neutral favicon and PWA icon placeholders only after official icon artwork is approved and platform-safe exports are supplied (192×192, 512×512, maskable 512×512 and 180×180 Apple touch icon).
