@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
+import { motion } from 'framer-motion'
 import { Maximize2, Minimize2 } from 'lucide-react'
 import type { Product } from '../types'
 import { canLoadImage, imgSrc, imgSrcSet } from '../lib/image'
@@ -79,9 +80,11 @@ export default function ProductGallery({ product }: { product: Product }) {
         aria-roledescription={frames.length > 1 ? 'multi-angle product gallery' : 'product image'}
         aria-label="Product image. Use previous and next controls or swipe to view available angles. Use the zoom control to enlarge."
       >
-        {canLoadImage(image) && !imageFailed
-          ? <img style={{ transform: zoomed ? `scale(${Math.max(1.8, zoomScale)})` : undefined }} src={imgSrc(image, 1200)} srcSet={imgSrcSet(image, [640, 960, 1200])} sizes="(max-width: 900px) 100vw, 600px" alt={product.name} width="1200" height="1200" decoding="async" fetchPriority="high" onError={() => { setImageFailed(true); markFrameFailed(image) }} />
-          : <div className="product-art" role="img" aria-label={product.name}><CategoryIcon name={categoryBySlug(product.category)?.icon ?? 'box'} size={100}/><span className="product-art__label">{product.name}</span></div>}
+        <motion.div layoutId={`product-visual-${product.id}`} className="pdp-gallery__shared-media">
+          {canLoadImage(image) && !imageFailed
+            ? <img style={{ transform: zoomed ? `scale(${Math.max(1.8, zoomScale)})` : undefined }} src={imgSrc(image, 1200)} srcSet={imgSrcSet(image, [640, 960, 1200])} sizes="(max-width: 900px) 100vw, 600px" alt={product.name} width="1200" height="1200" decoding="async" fetchPriority="high" onError={() => { setImageFailed(true); markFrameFailed(image) }} />
+            : <div className="product-art" role="img" aria-label={product.name}><CategoryIcon name={categoryBySlug(product.category)?.icon ?? 'box'} size={100}/><span className="product-art__label">{product.name}</span></div>}
+        </motion.div>
         {frames.length > 1 && <>
           <button type="button" className="pdp-gallery__nav is-prev" aria-label="Previous product image" onClick={() => move(-1)}>PREV</button>
           <button type="button" className="pdp-gallery__nav is-next" aria-label="Next product image" onClick={() => move(1)}>NEXT</button>

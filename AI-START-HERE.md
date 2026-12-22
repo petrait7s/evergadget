@@ -10,11 +10,12 @@ Continue the existing approved Vite + React + TypeScript storefront. Do not rebu
 5. `docs/SETUP.md` — dependency recovery, build and runtime boundaries.
 
 ## Current state
-- Current handoff archive: **r19**. The owner-approved `EVER GADGET: Storefront UI/UX, Category and Feature Upgrade` brief is now authoritative for the current four upgrade phases. Read `docs/BUILD-PLAN.md`, `docs/PROGRESS.md`, `docs/DESIGN-SYSTEM.md` and `docs/ASSET-CHECKLIST.md` before continuing.
+- Current handoff archive: **r23**. The owner-approved `EVER GADGET: Storefront UI/UX, Category and Feature Upgrade` brief is now authoritative for the current four upgrade phases. Read `docs/BUILD-PLAN.md`, `docs/PROGRESS.md`, `docs/DESIGN-SYSTEM.md` and `docs/ASSET-CHECKLIST.md` before continuing.
 - Customer-facing brand: **EVER GADGET**. Internal folder/package name: GadgetVerse.
 - The current storefront upgrade is organized as four approved phases: taxonomy/data/store/SEO; desktop/mobile navigation and search; listing/product experience; homepage/cart and listed fixes. Source implementation exists for each, but build and browser acceptance remain open due npm registry DNS failure.
 - The previous r16 desktop-preservation/no-new-feature note is superseded only for the explicit r17 brief. Preserve the existing architecture, all 24 product IDs/slugs, customer-facing EVER GADGET brand and Dark Amber theme. Do not invent product data or imagery.
-- r19 adds a focused homepage layout correction: balanced hero columns and wrapping headline; polished Shop by Budget and Shop by Need cards; structured trust-strip cards; grouped footer columns/contact rows. Static audit 81/81, TS syntax 54 files and CSS parse 18 files pass. Strict build and browser verification remain blocked/pending due absent dependencies.
+- r20 added the initial editorial motion foundation. r21 applies the owner screenshot feedback: a four-part icon-led category rail with corrected 52px sizing and responsive label wrapping; the generic hero kicker, decorative line, scroll prompt and redundant micro-labels are removed; the Find My Gadget action no longer uses sparkle iconography. r22 replaces the duplicated two-icon desktop search form with a single-icon HeaderSearch component, live fuzzy product/category suggestions and keyboard-accessible selection. The search engine supports partial prefixes, transpositions, common one-character errors and compact numeric model codes (for example WH-1000XM5 typed without punctuation). r23 adds a separate mobile-native composition for the compact header, hero, category discovery, product cards, listings, product details, cart/checkout, safe-area-aware five-tab navigation and footer. Existing product IDs, routes, catalogue data and shopping state remain unchanged.
+- r23 verification is recorded in the latest `docs/PROGRESS.md` entry and `PHASE-03-REPORT.md`. Static audit and TS syntax/CSS parsing pass; strict typecheck, production build and browser/device acceptance remain blocked/unverified until dependencies can be installed and the app can run.
 - Required dependencies `embla-carousel-react` and `vite-plugin-pwa` remain in `package.json`, but the shipped `package-lock.json` is still unsynchronized. The latest `npm install --no-audit --no-fund --fetch-retries=0 --fetch-timeout=20000` failed with `EAI_AGAIN` resolving `registry.npmjs.org`. When network access returns, run `npm install --no-audit --no-fund`, inspect and commit the real lockfile, then `npm ci`. Never fabricate lockfile entries.
 - P6-01 includes a reduced-motion-aware fly-to-bag overlay; P6-02 supports frame-by-frame drag when approved multi-angle assets are supplied. The P6/P7 local demo flows are not live backend integrations. Product prices/availability are sample data, and mock rating/stock/badge/warranty claims are not shown.
 - No build or browser pass is claimed until the actual commands and tests run successfully.
@@ -56,7 +57,7 @@ The homepage hero and featured section were simplified in r14. Decorative hero l
 - r15 remains the source baseline; r16 applies the user-approved Dark Amber theme and mobile-native UI refinement.
 - The central palette is in `src/styles/tokens.css`; do not introduce hard-coded palette values in component styles.
 - Desktop layout and navigation architecture are preserved. Mobile has a compact header, existing five-tab primary navigation, a bottom-sheet secondary menu, focused search panel, touch-sized controls, safe-area-aware spacing and mobile-specific page/product/cart/checkout styling.
-- `src/styles/mobile-experience.css` is imported last and scoped to <=899px; desktop geometry remains in the original stylesheets.
+- `src/styles/mobile-experience.css` and `src/styles/mobile-native-experience.css` are scoped to <=899px; the r23 mobile-native layer is imported last, and desktop geometry remains in the original stylesheets.
 - Existing routes, product/cart/search/wishlist/compare/checkout flows are retained. No features, routes, dependencies, admin panel or backend integrations were added.
 - Only header and mobile tab bar may use backdrop-filter. New motion respects reduced-motion and is limited to transform/opacity.
 - Build/browser verification remains dependent on restoring the incomplete npm dependency installation. Do not claim visual/browser QA without a running application.
@@ -79,3 +80,8 @@ The homepage hero and featured section were simplified in r14. Decorative hero l
 - Homepage category cards have a full-card category link; group chips remain independently navigable, and the redundant Explore Collection CTA is removed.
 - Existing compare, wishlist, quick-view, product, cart and route behavior is retained. No dependencies or new features were added.
 - r18 checks: UI static audit 76/76; TypeScript syntax transpilation 54 files with zero syntax diagnostics; PostCSS 18 stylesheets with zero parse errors. Production build is still blocked by missing project dependencies; no browser test is claimed.
+
+
+## r20 premium editorial motion foundation
+- Read `docs/PROGRESS.md` and `docs/BUILD-PLAN.md` for the current incremental scope. r20 re-art-directs the homepage hero, adds Framer scroll parallax, a desktop-only custom pointer/magnetic CTA, progressive secondary gallery-image swap and product visual layout IDs.
+- r20 is not a completed site-wide redesign. GSAP integration awaits registry recovery and lockfile synchronization. Three.js awaits approved GLB assets. Strict typecheck/build/browser QA remain blocked/unverified.

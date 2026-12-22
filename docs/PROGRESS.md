@@ -1,8 +1,8 @@
 # EVER GADGET — PROGRESS (internal project: GadgetVerse; handoff file)
 
-**Last updated:** 2026-12-21 · **Revision:** r19
+**Last updated:** 2026-12-22 · **Revision:** r20
 **Build status:** BLOCKED / NOT RELEASE-VERIFIED. `npm install --no-audit --no-fund --fetch-retries=0 --fetch-timeout=20000` failed with `EAI_AGAIN` resolving `registry.npmjs.org` for `embla-carousel-react`. `npm ci --no-audit --no-fund` timed out after 60 seconds; a retry with 10-second fetch timeout failed with the same `EAI_AGAIN` DNS error. `package-lock.json` remains byte-for-byte unchanged and unsynchronized; no successful dependency install or `node_modules` is present. `npx tsc -b` and `npm run build` fail because project packages/types are absent. No production build, generated service worker, Lighthouse run or browser verification is claimed.
-**r19 focused source checks:** `npm run audit:ui` passed 81/81 assertions. TypeScript syntax transpilation passed 54 TS/TSX files; PostCSS parsed 18/18 stylesheets. `npx tsc -b` and `npm run build` remain blocked by missing dependencies (`react`, `react-dom`, `framer-motion`, `react-router-dom` and JSX runtime/types); no production build or browser verification is claimed.
+**r20 focused source checks:** `npm run audit:ui` passed 86/86 assertions. TypeScript syntax transpilation passed 56 TS/TSX files; PostCSS parsed 18/18 stylesheets. These do not replace strict typecheck, production build or browser verification. `npx tsc -b` and `npm run build` remain blocked by missing dependencies (`react`, `react-dom`, `framer-motion`, `react-router-dom` and JSX runtime/types); no production build or browser verification is claimed.
 
 **r17 source checks (historical):** `npm run audit:ui` passed 71/71 assertions. Global TypeScript syntax transpilation passed 54 TS/TSX files with zero syntax diagnostics; PostCSS parsed 18/18 stylesheets. These checks do not replace strict typecheck, production build or browser testing.
 
@@ -304,3 +304,81 @@ See `docs/ASSET-CHECKLIST.md` for all 24 exact catalogue products, four hero cut
 - **Browser verification:** not performed in this environment. The uploaded screenshots informed the source changes, but no runtime visual pass is claimed.
 - **Files changed:** `src/components/ShopByNeed.tsx`, `src/components/HomeMore.tsx`, `src/components/Footer.tsx`, `src/styles/hero.css`, `src/styles/storefront-upgrade.css`, `scripts/audit-ui.mjs`, `docs/PROGRESS.md`, `docs/BUILD-PLAN.md`, `docs/AUDIT.md`, `AI-START-HERE.md`.
 - **Next step:** install dependencies on a network-enabled machine, run `npm ci`, then `npx tsc -b` and `npm run build`; open the homepage at desktop and 390px mobile widths for visual acceptance. No new feature phase is started.
+
+---
+
+## r20 — Premium editorial motion foundation (2026-12-22)
+
+**Scope:** first implementation increment for the owner's new Premium UI/UX Transformation brief. This is not a completion claim for the full site-wide transformation.
+
+### Implemented in source
+- [x] Re-art-directed the homepage hero into a product-led editorial composition using the existing Dark Amber tokens and existing verified catalogue product references. No product image or product facts were invented.
+- [x] Added a restrained ambient light field, editorial grid lines, product-stage framing, hierarchy, compact location/collection metadata and a deliberate scroll cue.
+- [x] Added Framer Motion scroll-progress parallax and visual scale response to the hero; `useReducedMotion` disables the parallax and CSS animation for reduced-motion users.
+- [x] Added a desktop-only minimal custom pointer with magnetic response on the hero primary CTA.
+- [x] Added a morphing two-stroke mobile menu icon with a reduced-motion fallback. Touch devices and reduced-motion users retain the native pointer/interaction model.
+- [x] Added conditional secondary product-image hover swap. It preloads the first existing gallery frame and only displays the swap after a successful load; missing/unavailable assets leave the original image unchanged.
+- [x] Added stable product visual `layoutId` identifiers to product cards and the PDP gallery as the shared-element transition foundation.
+- [x] Expanded static regression coverage for the new motion and product-media behavior.
+
+### Deliberately not fabricated / pending prerequisites
+- GSAP is not installed or present in the lockfile. The archive already has a stale lockfile and no installed dependencies; npm registry DNS currently fails with `EAI_AGAIN`. The first increment uses the already-declared Framer Motion for the hero scroll interaction. Add GSAP only after registry recovery and lockfile synchronization, then use it for more complex scroll choreography where it adds value.
+- Three.js/WebGL is not introduced: no approved GLB models or verified 3D product assets are present. A WebGL product viewer without owner-approved models would be decorative/fabricated and would add cost without product value. Revisit when approved models are supplied.
+- Product gallery frame paths exist in the catalogue data, but the archive does not contain `public/img/products` assets. The secondary-image interaction is therefore progressive and remains invisible until a gallery frame actually loads.
+- Predictive search, menu morphing, contextual navigation and all other page-level motion need a separate interaction pass; existing behavior is retained in this increment.
+
+### Verification
+- [x] `npm run audit:ui` — 85/85 static assertions passed.
+- [x] TypeScript syntax transpilation — 56 TS/TSX files, zero syntax diagnostics. This is not a strict typecheck.
+- [x] PostCSS parsing — 18/18 stylesheets parsed, zero CSS parse errors.
+- [ ] `tsc -b` / strict TypeScript — blocked: project dependencies and React typings are absent (`react`, `framer-motion`, `react-router-dom`, Zustand, Vite types, etc.).
+- [ ] `npm run build` — blocked by the same missing dependencies.
+- [ ] Browser/responsive interaction and regression testing — pending a successful dependency install and running application.
+- [ ] GSAP dependency installation and lockfile synchronization — blocked by registry DNS (`EAI_AGAIN` resolving `registry.npmjs.org`).
+
+**Release status: BUILD-UNVERIFIED / NOT READY FOR PRODUCTION.** Do not deploy this increment until dependency recovery, strict typecheck, production build, and browser regression tests pass.
+
+
+## r21 session log — Screenshot-driven navigation and hero correction (2026-12-22)
+
+- **Baseline:** r20. The owner rated the previous visual pass 6/10 and specifically rejected the plain category strip, its proportions, the `TECHNOLOGY, CONSIDERED` hero kicker, decorative line motifs and sparkle-style iconography. Target acceptance is a more deliberate, recognisable design rather than cosmetic variation.
+- **Category navigation:** replaced the loose text-only row with a four-segment category rail. Existing taxonomy labels and routes remain unchanged. Each segment uses its existing semantic category icon, balanced spacing, subtle separators, a clear active underline and keyboard focus state. The base row is 52px high; the 900–1100px range uses a 56px row with smaller icon/padding values and enough vertical room for natural label wrapping.
+- **Hero:** removed the generic `TECHNOLOGY, CONSIDERED` slogan and adjacent line, the `CURATED TECHNOLOGY`/location footnote treatment, `IN FOCUS` micro-label, decorative visual index and `SCROLL TO EXPLORE` cue. The product name remains as the visual caption; functional PREV/NEXT controls remain without a decorative divider or progress counter. Removed the crosshair grid and concentric ring treatment; retained the existing Dark Amber palette, product imagery, restrained warm light and Framer Motion parallax.
+- **Iconography:** replaced the Find My Gadget button's sparkle icon with a functional right-arrow action icon. No product data, IDs, slugs, routes, search behavior, Zustand state or shopping workflows were changed.
+- **Accessibility:** category links retain native anchor semantics, descriptive accessible names, visible keyboard focus and reduced-motion-safe transitions. Mobile category row remains hidden as before; the existing mobile header and bottom-tab experience are unchanged.
+- **Verification:** `npm run audit:ui` passed **90/90** static assertions. TypeScript syntax transpilation passed **55 TS/TSX files with zero syntax diagnostics**. PostCSS parsed **18/18 CSS files with zero parse errors**. `npm run build` was attempted and stops at `tsc -b` because React, React DOM, React Router, Framer Motion, Zustand, Lucide and Vite packages/types are not installed in this archive; the Vite production build therefore did not run. No browser/device screenshot or regression test is claimed.
+- **Files changed:** `src/components/Header.tsx`, `src/components/Hero.tsx`, `src/pages/FindGadget.tsx`, `src/styles/hero.css`, `src/styles/storefront-upgrade.css`, `scripts/audit-ui.mjs`, `README.md`, `AI-START-HERE.md`, `docs/DESIGN-SYSTEM.md`, `docs/PROGRESS.md`, `docs/AUDIT.md`, `docs/BUILD-PLAN.md`.
+- **Next:** restore dependencies and perform real browser screenshots at 900px, 1024px, 1366px and 390px before judging the visual pass. Do not claim 9/10 acceptance without owner review.
+
+
+## r22 — Predictive search repair and footer scale refinement (2026-12-22)
+
+- **Baseline:** r21. The owner reported two visible search icons, weak search behavior and a footer that still needed improved scale and balance. This increment addresses those issues without changing the catalogue, route model or Zustand persistence.
+- **Header search:** extracted the desktop search into `src/components/HeaderSearch.tsx`; the input is explicitly `type="text"` and renders one submit magnifier only. Removed the duplicate leading magnifier from the former inline form. The mobile search trigger remains separate and only displays below the desktop breakpoint.
+- **Live suggestions:** suggestions open as the shopper types, before submitting. Category and product matches use the shared catalogue search index; product suggestions retain real catalogue images, names, brands/types and existing product routes. No missing brands/models or invented catalogue items are fabricated.
+- **Fuzzy matching:** added token-level ranking for exact terms, partial prefixes, middle-of-token fragments, one-character typos, adjacent transpositions and compact numeric model aliases. The numeric alias lets a shopper type `wh1000xm5` and still match the catalogue name `Sony WH-1000XM5`. Bangla normalization now preserves combining marks and its existing synonyms/partial terms match correctly; edit-distance typo correction is limited to Latin-script terms to avoid false Bangla matches from code-point comparisons.
+- **Keyboard/accessibility:** desktop suggestions expose listbox/option semantics, active-descendant state, ArrowUp/ArrowDown navigation, Enter selection, Escape dismissal, outside-pointer dismissal and visible focus/hover states. Category and product selections add the typed term to recent searches.
+- **Footer:** retained the owner-supplied business details and existing links; tuned the desktop column proportions, typography and contact-row spacing, with a two-column tablet arrangement and a deliberate stacked/2-column mobile composition. Small-screen contact rows and legal/currency line wrap without horizontal overflow. No newsletter, fake address, extra claims or decorative AI-style motifs were introduced.
+- **Regression protection:** expanded `scripts/audit-ui.mjs` to verify the dedicated header search, live matching, fuzzy token matching, keyboard controls, exactly one desktop search icon, footer column structure, responsive breakpoints and stylesheet import.
+- **Focused search checks:** executed the shared TypeScript search module against the actual catalogue using a local transpile harness. Verified `airpds` → AirPods Pro 2nd Gen, `sny` → Sony WH-1000XM5, `wh1000xm5` → Sony WH-1000XM5, `keybaord` → Mechanical Keyboard, `chargre` → 65W GaN Charger, `65w chager` → 65W GaN Charger, and `চার্জার` → matching catalogue items/categories. These are catalogue-backed results; the app does not invent absent iPhone/Samsung products.
+- **Static verification:** `node scripts/audit-ui.mjs` passed **95/95** assertions. TypeScript `transpileModule` syntax transpilation passed **56 TS/TSX files with zero syntax diagnostics**. PostCSS parsed **19/19 stylesheets with zero parse errors**. Focused fuzzy-search checks passed against the actual 24-item catalogue.
+- **Build/runtime limitations:** `npm ci --no-audit --no-fund --fetch-retries=0 --fetch-timeout=15000` failed with `EAI_AGAIN` resolving `registry.npmjs.org`. `npm run build` then stopped at `tsc -b` with missing React, React DOM, React Router, Framer Motion, Zustand, Lucide and Vite packages/types; Vite production bundling did not start. Responsive browser screenshots and end-to-end cart/checkout regression remain unverified. Do not deploy on the strength of static checks alone.
+- **Package integrity:** r22 explicitly includes the newly extracted `HeaderSearch.tsx` and `search-footer-refinement.css` files referenced by `Header.tsx` and `styles/index.css`; the prior r21 archive did not package those two files. This fixes missing-module/stylesheet gaps in the handoff ZIP.
+- **Files changed:** `src/components/Header.tsx`, `src/components/HeaderSearch.tsx` (new), `src/lib/search.ts`, `src/components/Footer.tsx`, `src/styles/index.css`, `src/styles/search-footer-refinement.css` (new), `scripts/audit-ui.mjs`, `README.md`, `AI-START-HERE.md`, `docs/PROGRESS.md`, `docs/BUILD-PLAN.md`, `docs/AUDIT.md`, and `PHASE-02-REPORT.md`.
+- **Next:** install dependencies when the registry is reachable; run `npm ci`, `npx tsc -b`, `npm run build`, `npm run audit:ui`; then browser-test search at desktop widths and footer at 1366px, 1024px, 768px, 390px and 320px.
+
+
+## r23 — Mobile-native experience pass (2026-12-22)
+
+- **Baseline:** r22. The existing React/Vite architecture, four-category taxonomy, 24 product records, routes, Zustand state, search logic, shopping components and Dark Amber brand remain authoritative. No rebuild-from-scratch, dependency addition or product-data change was made.
+- **Owner request:** deliver a distinct, premium mobile experience with carefully tuned positioning, scaling, product-card dimensions, and dedicated header/footer proportions. Mobile should feel like a native shopping app rather than a shrunken desktop website.
+- **Header:** established a compact 60px single-row mobile bar with menu, brand, search entry and bag; desktop mega-menu, predictive desktop field, utility links and category strip stay hidden on mobile. Corrected the missing whitespace in the menu button's `is-open` class so the existing two-stroke morph state can activate.
+- **Homepage:** created mobile-specific hero type scale, copy spacing, CTA dimensions, product stage ratio and ambient-light behavior. Added a compact landscape layout while preserving the existing product slide data and navigation.
+- **Discovery and cards:** refined category directory into a horizontally scrollable four-category rail; tuned category and Shop by Need card dimensions; set phone product grids to two columns with consistent square image stages, contained product imagery, two-line titles, readable prices and full-width add actions. Existing quick-view long-press and swipe-to-save gestures remain.
+- **Listings and detail:** refined sticky filter/sort controls, group chips, product gallery sizing, thumb-friendly purchase controls, specs, cart rows, checkout forms and order summary surfaces. Existing BottomSheet and route/state behavior remain.
+- **Navigation and footer:** standardized five-tab mobile navigation at 72px plus safe-area inset; aligned body bottom padding, sticky PDP buy bar and install prompt. Footer now has two compact link panels, a separate contact panel, 2-column contact details with a narrow-screen single-column fallback, and a compact copyright row. All links and supplied business data are unchanged.
+- **Accessibility/performance:** new rules are scoped to `max-width: 899px`; desktop styles are untouched. Touch scroll remains native, horizontal rails use native x-scroll, image loading behavior is unchanged, reduced-motion fallback remains, and no new backdrop-filter surfaces, `!important` overrides or dependencies were added.
+- **Verification:** `npm run audit:ui` passed **102/102** static assertions. Global TypeScript `transpileModule` syntax pass covered **56/56 TS/TSX files with zero syntax diagnostics**. PostCSS parsed **20/20 stylesheets**. `npm ci --offline` failed because `embla-carousel-react` was not cached; online `npm ci` timed out after registry DNS `EAI_AGAIN`. `npm run build` stops at `tsc -b` with missing React/React DOM/React Router/Framer Motion/Zustand/Lucide/Vite packages and types. No successful strict typecheck or production build is claimed.
+- **Browser QA:** not performed. The app cannot be started without dependencies; a local Chromium preview was also blocked by the environment's browser policy. No responsive screenshot or end-to-end cart/checkout/PWA acceptance is claimed.
+- **Files changed:** `src/styles/mobile-native-experience.css` (new), `src/styles/mobile-tabs.css`, `src/styles/index.css`, `src/components/Header.tsx`, `scripts/audit-ui.mjs`, `README.md`, `AI-START-HERE.md`, `docs/DESIGN-SYSTEM.md`, `docs/BUILD-PLAN.md`, `docs/AUDIT.md`, `docs/PROGRESS.md`, `PHASE-03-REPORT.md` (new).
+- **Release status:** source implementation delivered; build and runtime remain unverified. Do not deploy until npm dependency recovery, strict typecheck, production build and browser/device regression tests pass.

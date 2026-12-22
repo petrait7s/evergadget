@@ -10,6 +10,7 @@ import PageSkeleton from './components/PageSkeleton'
 import PWAInstallPrompt from './components/PWAInstallPrompt'
 import CartFlyToBag from './components/CartFlyToBag'
 import CompareTray from './components/CompareTray'
+import PremiumPointer from './components/PremiumPointer'
 import { useColorMorph } from './lib/useColorMorph'
 import { useTilt } from './lib/useTilt'
 
@@ -123,6 +124,7 @@ export default function App() {
   useColorMorph()
   useTilt()
   return <>
+    <PremiumPointer />
     <SmoothScroll />
     <ScrollToTop />
     <Header />

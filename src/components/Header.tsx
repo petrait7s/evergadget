@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { Search, ShoppingBag, Heart, Menu, ChevronDown } from 'lucide-react'
+import { Search, ShoppingBag, Heart, ChevronDown } from 'lucide-react'
 import Brand from './Brand'
 import BottomSheet from './BottomSheet'
 import CategoryIcon from './CategoryIcon'
+import HeaderSearch from './HeaderSearch'
 import { taxonomy } from '../data/taxonomy'
 import { productsForType } from '../data/products'
 import { useCartCount, useStore } from '../store/useStore'
@@ -19,9 +20,6 @@ export default function Header() {
   const location = useLocation()
   const cartCount = useCartCount()
   const wishCount = useStore(state => state.wishlist.length)
-  const search = useStore(state => state.search)
-  const setSearch = useStore(state => state.setSearch)
-  const addRecentSearch = useStore(state => state.addRecentSearch)
   const active = taxonomy.find(category => category.slug === activeCategory) ?? taxonomy[0]
 
   useEffect(() => {
@@ -59,20 +57,12 @@ export default function Header() {
   useEffect(() => { setMegaOpen(false); setMenuOpen(false) }, [location.pathname, location.search])
 
   const closeMenu = () => setMenuOpen(false)
-  const submitSearch = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const term = search.trim()
-    if (!term) { navigate('/search'); return }
-    addRecentSearch(term)
-    navigate(`/search?q=${encodeURIComponent(term)}`)
-    setMegaOpen(false)
-  }
   const selectCategory = (slug: string) => { setActiveCategory(slug); setMegaOpen(true) }
 
   return (
     <header ref={headerRef} className={`site-header${headerHidden ? ' is-hidden' : ''}`} inert={headerHidden}>
       <div className="container site-header__bar">
-        <button type="button" className="icon-btn site-header__menu" onClick={() => setMenuOpen(true)} aria-label="Open menu" aria-expanded={menuOpen} aria-controls="mobile-menu-nav"><Menu size={20}/></button>
+        <button type="button" className={`icon-btn site-header__menu${menuOpen ? ' is-open' : ''}`} onClick={() => setMenuOpen(value => !value)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-menu-nav"><span className="menu-morph-icon" aria-hidden="true"><i/><i/></span></button>
         <Brand onClick={closeMenu}/>
         <div className="category-mega" ref={megaRef} onMouseEnter={() => setMegaOpen(true)} onMouseLeave={() => setMegaOpen(false)}>
           <button type="button" className={`category-mega__trigger${megaOpen ? ' is-active' : ''}`} aria-expanded={megaOpen} aria-controls="category-mega-panel" onClick={() => setMegaOpen(open => !open)} onFocus={() => setMegaOpen(true)}>
@@ -91,11 +81,7 @@ export default function Header() {
             </div>
           </div>}
         </div>
-        <form className="header-search-form" role="search" onSubmit={submitSearch}>
-          <Search size={18} aria-hidden="true"/>
-          <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search products, brands and categories" aria-label="Search products, brands and categories"/>
-          <button type="submit" aria-label="Submit search"><Search size={17}/></button>
-        </form>
+        <HeaderSearch />
         <button type="button" className="mobile-search-trigger" onClick={() => navigate('/search')} aria-label="Search the catalogue"><Search size={17}/><span>Search gadgets</span></button>
         <nav className="header-utilities" aria-label="Store utilities">
           <Link to="/find-gadget">Find my gadget</Link>
@@ -107,8 +93,13 @@ export default function Header() {
           <Link to="/cart" className="icon-btn" aria-label={`Shopping bag, ${cartCount} items`}><ShoppingBag size={19}/>{cartCount > 0 && <span className="count" aria-live="polite">{cartCount}</span>}</Link>
         </div>
       </div>
-      <nav className="site-category-row" aria-label="Shop categories">
-        <div className="container">{taxonomy.map(category => <NavLink key={category.slug} to={`/category/${category.slug}`}>{category.name}</NavLink>)}</div>
+      <nav className="site-category-row" aria-label="Shop by category">
+        <div className="container site-category-row__inner">
+          {taxonomy.map(category => <NavLink key={category.slug} to={`/category/${category.slug}`} className="site-category-row__link" aria-label={`Browse ${category.name}`}>
+            <span className="site-category-row__icon" aria-hidden="true"><CategoryIcon name={category.icon} size={17}/></span>
+            <span className="site-category-row__name">{category.name}</span>
+          </NavLink>)}
+        </div>
       </nav>
       <BottomSheet open={menuOpen} onClose={closeMenu} title="Explore EVER GADGET" className="mobile-menu-sheet">
         <nav id="mobile-menu-nav" className="mobile-menu" aria-label="Mobile menu">

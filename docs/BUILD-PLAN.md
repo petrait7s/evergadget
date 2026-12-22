@@ -183,3 +183,62 @@ This is a focused visual correction pass, not a new roadmap phase and not a chan
 - [x] Run static UI audit, TS syntax transpilation and CSS parsing.
 - [ ] Strict TypeScript and production build — blocked by missing dependencies; npm registry recovery remains required.
 - [ ] Desktop/mobile browser visual acceptance — pending; no browser test was run.
+
+---
+
+## Premium UI/UX Transformation — incremental scope (r20, 2026-12-22)
+
+This new owner brief authorizes a site-wide art-direction and interaction refinement while preserving the current Vite/React architecture, product data, routes, state and existing commerce journeys. Implementation is incremental; do not treat the first increment as a finished site-wide redesign.
+
+### Increment 1 — Editorial motion foundation
+- [x] Re-art-direct the homepage hero with existing product data and Dark Amber visual identity.
+- [x] Add Framer Motion scroll-progress parallax with reduced-motion fallback.
+- [x] Add desktop-only custom pointer and magnetic hero CTA.
+- [x] Add progressive verified secondary-image hover and stable product visual layout IDs.
+- [x] Extend static regression audit.
+- [ ] Strict typecheck, production build, browser and responsive verification — blocked by missing dependencies and registry DNS.
+
+### Next increments
+1. Synchronize dependencies and lockfile; restore reproducible install, strict typecheck and production build before claiming runtime acceptance.
+2. Site-wide editorial spacing/type/imagery and page transition refinement; verify all existing Cart, Wishlist, Compare, Quick View, Checkout, Order Tracking and PWA journeys.
+3. Contextual navigation, morphing menu controls and predictive search interaction polish.
+4. Purposeful GSAP scroll choreography for sections where it materially improves storytelling; retain Framer Motion for React state/UI interactions.
+5. Optional Three.js/WebGL product presentation only after approved product models and a graceful non-WebGL fallback are available.
+6. Desktop/mobile visual QA at 320, 375, 390, 430, 768 and 1366px; accessibility, reduced-motion, performance and regression tests.
+
+**Constraints:** no fake products, no unrelated stock/AI product imagery, no backend/admin/payment scope expansion, no unnecessary dependency additions, and no production-ready claim until all verification gates pass.
+
+
+## r21 — Owner screenshot feedback correction (2026-12-22)
+- [x] Replace the plain desktop category link row with a four-part icon-led category rail using existing taxonomy and routes.
+- [x] Correct rail proportions: 52px base height, 56px layout at 900–1100px, equal-width segments, natural long-label wrapping, active state and visible keyboard focus.
+- [x] Remove generic hero kicker, adjacent line, collection slogan, `IN FOCUS` label, visual index and scroll cue.
+- [x] Remove hero crosshair/ring decoration while preserving the product stage, real catalogue imagery and reduced-motion-aware parallax.
+- [x] Replace the Find My Gadget sparkle icon with a functional action arrow.
+- [ ] Browser screenshot acceptance at 900px, 1024px, 1366px and 390px; strict typecheck and production build remain blocked by dependency availability.
+
+**Acceptance rule:** do not reintroduce generic technology taglines, sparkle glyphs used as decoration, ornamental dash motifs, slide counters, or labels that do not communicate product information or an actual action.
+
+
+---
+## r22 focused refinement (2026-12-22; no new roadmap phase)
+- [x] Replace the duplicated desktop search magnifiers with one visible submit icon.
+- [x] Add live desktop category/product suggestions while typing, without requiring Enter.
+- [x] Improve typo tolerance for short brand terms, transposed letters, partial tokens and compact numeric model codes; retain the existing English/Bangla taxonomy and real product catalogue.
+- [x] Add keyboard selection, accessible listbox state, recent-search capture and outside-click dismissal.
+- [x] Rebalance footer columns, contact rows and responsive scaling for desktop/tablet/mobile.
+- [~] Static search and UI assertions pass. Browser interactions, responsive screenshot review, strict TypeScript and production build remain pending dependency recovery.
+
+
+## r23 — Mobile-native experience pass
+- [x] Add a dedicated <=899px mobile composition layer loaded after all existing styles; keep desktop geometry unchanged.
+- [x] Refine compact mobile header, menu state class, search entry and cart sizing.
+- [x] Tune mobile hero typography, product stage, CTA spacing and landscape fallback.
+- [x] Refine category directory rail, category cards, Shop by Need cards, product grids and swipeable featured rail.
+- [x] Refine mobile catalog filter bar, PDP gallery/purchase layout, cart/checkout/forms and sticky buy bar.
+- [x] Standardize 72px five-tab navigation plus safe-area inset; coordinate body, PDP sticky action and install prompt spacing.
+- [x] Rework mobile footer into two link panels plus a contact panel with a narrow-screen fallback.
+- [x] Add static responsive-layer assertions; preserve reduced-motion behavior and existing shopping routes/state.
+- [ ] Restore npm dependencies; run strict TypeScript and production build.
+- [ ] Browser/device visual acceptance at 320, 360, 390, 430 and 768px; test landscape, menu, search, product detail, cart, checkout, footer and PWA prompt.
+- [ ] Run cart/wishlist/compare/quick-view/checkout/order-tracking regression on touch devices before release.

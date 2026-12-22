@@ -100,3 +100,28 @@ See `docs/PRODUCTION-AUDIT.md` for the full production checklist and owner input
 - Footer links and contact details lacked a consistent rhythm. Added semantic navigation groups, aligned icon/text contact rows, consistent column gaps and responsive collapse.
 - Static validation: 81/81 UI assertions passed; 54 TS/TSX syntax files transpiled without syntax diagnostics; 18 CSS stylesheets parsed without errors.
 - Strict typecheck/build and browser testing remain unverified because project dependencies are not installed; do not mark release verification complete.
+
+
+## r21 — Screenshot-driven design correction (2026-12-22)
+- Replaced the plain desktop category row with an icon-led four-segment navigation rail. Existing taxonomy labels/routes remain intact. Row height is 56px by default and 58px at 900–1100px; the four segments remain equal-width, with responsive icon/padding values, natural label wrapping, active underline and keyboard focus.
+- Removed the generic `TECHNOLOGY, CONSIDERED` kicker, adjacent line, `CURATED TECHNOLOGY` footnote, `IN FOCUS` caption label, decorative slide index, scroll cue, hero grid/crosshair and concentric ring. Retained the product headline, description, product name, real catalogue image, CTA links and functional PREV/NEXT controls.
+- Replaced the Find My Gadget sparkle icon with a right-arrow action icon. No product data, routes, store state or shopping flow was modified.
+- `npm run audit:ui`: **90/90 passed**. TypeScript syntax transpilation: **55 TS/TSX files, zero syntax diagnostics**. PostCSS: **18/18 stylesheets parsed**.
+- `npm run build` remains blocked at `tsc -b` because required dependencies and React typings are absent. No production build, browser screenshot, mobile visual test or Lighthouse pass is claimed.
+
+
+## r22 screenshot follow-up — header search and footer
+- The prior inline desktop form rendered a magnifier at both the leading edge and submit button. r22 replaces it with one dedicated component and one visible submit icon.
+- Desktop typeahead now shows real product/category matches while typing. Shared search logic supports partial tokens, fuzzy edits, transposed characters, compact model-code entry and existing Bangla synonyms.
+- Keyboard navigation and listbox state are included; the actual browser interaction still needs acceptance testing.
+- Footer layout now uses balanced columns, larger readable link/contact sizing and dedicated tablet/mobile arrangements.
+- `npm run audit:ui` passes 95/95. No browser/device QA, strict typecheck or production build is claimed until dependencies are installed.
+
+
+## r23 mobile-native implementation check (2026-12-22)
+- Static UI audit: **102/102 passed**.
+- TypeScript syntax transpilation: **56/56 TS/TSX files**, zero syntax diagnostics; this is not a strict typecheck.
+- PostCSS: **20/20 stylesheets** parsed without errors.
+- `npm ci --offline`: blocked by uncached `embla-carousel-react`; online `npm ci` timed out while npm registry DNS returned `EAI_AGAIN`.
+- `npm run build`: blocked at `tsc -b` because project dependencies and React typings are absent.
+- Browser/responsive and end-to-end checks: not run; no runtime screenshot or production build is claimed.

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { Sparkles } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { products } from '../data/products'
 import ProductCard from '../components/ProductCard'
 
@@ -30,7 +30,7 @@ export default function FindGadget() {
       <section><span className="quiz-card__step">01 / BUDGET</span><h2>What is your budget?</h2><div className="quiz-options">{budgets.map(item => <button type="button" key={item.label} className={budget === item.max ? 'is-active' : ''} onClick={() => setBudget(item.max)}>{item.label}</button>)}</div></section>
       <section><span className="quiz-card__step">02 / USE CASE</span><h2>What will you use it for?</h2><div className="quiz-options">{useCases.map(item => <button type="button" key={item.id} className={useCase === item.id ? 'is-active' : ''} onClick={() => setUseCase(item.id)}>{item.label}</button>)}</div></section>
       <section><span className="quiz-card__step">03 / BRAND</span><h2>Any brand preference?</h2><label className="quiz-brand"><span className="sr-only">Preferred brand</span><select value={brand} onChange={event => setBrand(event.target.value)}>{brands.map(item => <option key={item}>{item}</option>)}</select></label></section>
-      <button type="button" className="btn btn-primary" onClick={() => setShow(true)}>Show my matches <Sparkles size={17} /></button>
+      <button type="button" className="btn btn-primary" onClick={() => setShow(true)}>Show my matches <ArrowRight size={17} /></button>
     </div>
     {show && <section className="quiz-results" aria-live="polite"><p className="catalog-data-note" role="note">Recommendations use sample catalogue data. Confirm current price and availability with EVER GADGET.</p><div className="section__head"><div><p className="eyebrow">YOUR MATCHES</p><h2>Picked for your <span>needs.</span></h2></div><button type="button" className="text-link" onClick={() => setShow(false)}>Edit answers</button></div>{recommendations.length ? <div className="grid">{recommendations.map(product => <ProductCard key={product.id} product={product} />)}</div> : <div className="empty-state">No exact match in the current demo catalogue. <Link to="/shop">Explore all products</Link> or adjust your choices.</div>}</section>}
     <p className="quiz-footnote">Recommendations use the current demonstration catalogue and are not sponsored rankings.</p>

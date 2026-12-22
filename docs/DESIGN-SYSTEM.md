@@ -76,3 +76,29 @@ Plus Jakarta Sans Variable + Hind Siliguri (Bangla). Keep the existing font stac
 - Featured product cards size responsively to the desktop content width; changing the category tab returns the rail to its first card. Touch users retain native horizontal scrolling.
 - Homepage Featured Products does not show the generic sample-catalogue alert strip. Keep necessary catalogue/data disclosures on the relevant shop/category and product-detail views.
 - Homepage category cards are one clear category-navigation target across the image and card surface. Group chips and enquiry links remain separately interactive and accessible.
+
+## r20 premium editorial motion foundation (2026-12-22)
+- Homepage hero uses a two-column editorial hierarchy with a framed product stage and quiet ambient lighting. Preserve the existing Dark Amber palette; avoid oversized gradients, floating decorative badges, or invented product visuals.
+- Framer Motion drives the hero's scroll-progress parallax. Reduced-motion preference disables the parallax and ambient/cue animations.
+- A minimal custom pointer and magnetic primary CTA are desktop fine-pointer only. The mobile menu icon morphs between open/close states with a reduced-motion fallback. Touch and reduced-motion users keep native pointer behavior.
+- Product card secondary-image swap is progressive: the first catalogue gallery frame must preload successfully before the secondary layer is rendered. Missing local assets must never show a broken image or unrelated replacement.
+- Product card and PDP gallery use a stable product-specific visual layout ID as the shared-element transition foundation. Preserve the current product route and data model.
+- GSAP remains a pending dependency until npm registry access returns and the lockfile is synchronized. Three.js remains deferred until approved GLB/product models are supplied.
+
+
+## r21 screenshot-driven art-direction correction (2026-12-22)
+- Desktop category navigation is a single four-column rail, not a loose row of text links or rounded chips. Each category uses its existing semantic category icon, a readable label, a subtle segment divider and a restrained active underline. Base height is 52px; the 900–1100px range uses a 56px row with reduced icon/padding values and labels allowed to wrap cleanly. Keep all four links equal in width and avoid clipping.
+- The homepage hero does not use the phrase `TECHNOLOGY, CONSIDERED`, a decorative line beside an eyebrow, generic collection slogans, an `IN FOCUS` label, a scroll prompt or decorative slide numbering. Keep the real product headline, description, product name and functional PREV/NEXT controls.
+- Do not use sparkle glyphs/icons as generic decoration or action affordances. Use icons only when they communicate a real action or category. Avoid em-dash-led taglines, ornamental dividers and generic AI-style marketing copy.
+- Hero framing is a quiet rectangular product stage with a restrained warm light field. Do not restore crosshair grid lines, concentric rings, orbit graphics or other decorative technology motifs.
+
+
+## r23 mobile-native composition (2026-12-22)
+- Mobile is an independently composed touch interface, not a reduced desktop grid. The r23 layer is scoped to `max-width: 899px` and loaded after all existing storefront styles; no desktop geometry is replaced.
+- The mobile header is a 60px compact row with menu, brand, search entry and bag. The category strip, desktop mega-menu and utility links remain desktop-only. The menu open/close class includes a real state separator so the morphing icon receives its active state.
+- Homepage hero uses a mobile-specific 1-column layout, controlled headline scale, 1.08–1.16 product stage ratio, compact CTAs and restrained ambient field. Compact landscape devices may use a 2-column composition.
+- Product grids use two columns on phones, consistent square image stages, contained product photography, two-line product names, readable pricing and a full-width add action. Featured product rails remain horizontally swipeable. Category and need cards use phone-sized spacing and tap areas.
+- Listing filters remain sticky and open the existing BottomSheet. Product details place the gallery first, use compact purchase controls and keep the sticky Add to Bag bar above the bottom navigation. Cart, checkout and forms use safe, thumb-sized controls.
+- Five-tab navigation is 72px plus device safe-area inset. Body padding, sticky purchase surfaces and install prompt positions are coordinated to avoid the home indicator and bottom bar.
+- Footer uses two compact link panels, a dedicated contact panel and a narrow-screen single-column contact fallback. Supplied business details and existing links are unchanged.
+- Motion is reduced on mobile where continuous ambient effects would add cost; `prefers-reduced-motion` is respected. No new dependencies or product data were introduced.

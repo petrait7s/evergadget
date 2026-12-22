@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent, type MouseEvent } from 'react'
+import { motion } from 'framer-motion'
 import { Eye, Heart, ShoppingBag, GitCompareArrows, Minus, Plus, Check } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { Product } from '../types'
@@ -7,6 +8,7 @@ import { discountPercent, formatBDT } from '../lib/format'
 import { typeBySlug } from '../data/taxonomy'
 import { flyToBag } from '../lib/cartMotion'
 import ProductImage from './ProductImage'
+import { canLoadImage, imgSrc } from '../lib/image'
 import BottomSheet from './BottomSheet'
 
 interface GestureState { x: number; y: number; pointerId: number; timer: ReturnType<typeof setTimeout> | null; handled: boolean }
@@ -14,6 +16,7 @@ interface GestureState { x: number; y: number; pointerId: number; timer: ReturnT
 export default function ProductCard({ product }: { product: Product }) {
   const [quickViewOpen, setQuickViewOpen] = useState(false)
   const [gestureMessage, setGestureMessage] = useState('')
+  const [secondaryReady, setSecondaryReady] = useState(false)
   const gesture = useRef<GestureState | null>(null)
   const suppressClick = useRef(false)
   const wished = useStore(state => state.wishlist.includes(product.id))
@@ -26,6 +29,17 @@ export default function ProductCard({ product }: { product: Product }) {
   const off = discountPercent(product.price, product.oldPrice)
   const typeName = typeBySlug(product.type)?.name ?? 'Gadget'
   const href = `/product/${product.slug}`
+  const secondaryImage = product.gallery?.[0]
+
+  useEffect(() => {
+    setSecondaryReady(false)
+    if (!secondaryImage || !canLoadImage(secondaryImage)) return
+    const image = new Image()
+    image.onload = () => setSecondaryReady(true)
+    image.onerror = () => setSecondaryReady(false)
+    image.src = imgSrc(secondaryImage, 640)
+    return () => { image.onload = null }
+  }, [secondaryImage])
 
   const clearGesture = () => { if (gesture.current?.timer) clearTimeout(gesture.current.timer); if (gesture.current) gesture.current.timer = null }
   useEffect(() => () => { if (gesture.current?.timer) clearTimeout(gesture.current.timer) }, [])
@@ -69,7 +83,10 @@ export default function ProductCard({ product }: { product: Product }) {
   return <article className="product-card" data-tilt>
     <div className="product-card__media" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onClickCapture={onClickCapture}>
       <button type="button" className={`wish-btn ${wished ? 'is-on' : ''}`} onClick={() => toggleWishlist(product.id)} aria-label={wished ? `Remove ${product.name} from saved` : `Save ${product.name}`} aria-pressed={wished}><Heart size={17} fill={wished ? 'currentColor' : 'none'}/></button>
-      <Link to={href} className="product-card__link" aria-label={product.name}><ProductImage product={product}/></Link>
+      <Link to={href} className="product-card__link" aria-label={product.name}>
+        <motion.div layoutId={`product-visual-${product.id}`} className="product-card__shared-media"><ProductImage product={product}/></motion.div>
+        {secondaryReady && <img className="product-card__secondary-image" src={imgSrc(secondaryImage!, 640)} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
+      </Link>
       <div className="product-card__secondary-actions">
         <button type="button" className={`compare-btn ${compared ? 'is-on' : ''}`} onClick={() => toggleCompare(product.id)} aria-label={compared ? `Remove ${product.name} from comparison` : `Compare ${product.name}`} aria-pressed={compared}><GitCompareArrows size={16}/></button>
         <button type="button" className="quick-view" onClick={() => setQuickViewOpen(true)} aria-label={`Quick view ${product.name}`}><Eye size={17}/></button>
