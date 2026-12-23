@@ -10,9 +10,10 @@ export default function Checkout() {
   const cart = useStore(s => s.cart)
   const clearCart = useStore(s => s.clearCart)
   const createDemoOrder = useStore(s => s.createDemoOrder)
+  const district = useStore(s => s.selectedDistrict)
+  const setDistrict = useStore(s => s.setSelectedDistrict)
   const subtotal = useCartTotal()
   const navigate = useNavigate()
-  const [district, setDistrict] = useState('')
   const [payment, setPayment] = useState<Payment>('cod')
   const [errors, setErrors] = useState<Record<string, string>>({})
   const delivery = deliveryCharge(district)
@@ -36,7 +37,7 @@ export default function Checkout() {
     clearCart()
     navigate(`/order/${id}`)
   }
-  if (!cart.length) return <main className="empty-page container"><h2>Your bag is empty</h2><Link to="/shop" className="btn btn-primary">Explore products</Link></main>
+  if (!cart.length) return <main className="empty-page container"><h2>Your cart is empty</h2><Link to="/shop" className="btn btn-primary">Explore products</Link></main>
   return <main className="page container"><header className="page-head"><p className="eyebrow"><span className="eyebrow__line" /> ALMOST THERE</p><h1>Check<span>out.</span></h1><p>Demo checkout: payment selection is recorded locally; no payment is collected.</p></header>
     <form className="cart" onSubmit={submit} noValidate><div className="form">
       <label>Full name<input name="name" autoComplete="name" aria-invalid={!!errors.name} />{errors.name && <em>{errors.name}</em>}</label>

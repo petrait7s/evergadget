@@ -1,11 +1,11 @@
-import { useMemo, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { categories, products } from '../data/products'
 import ProductCard from './ProductCard'
 import Reveal from './Reveal'
 
-const tabs = [{ slug: 'all', name: 'All' }, ...categories.slice(0, 5).map(c => ({ slug: c.slug, name: c.name }))]
+const tabs = [{ slug: 'all', name: 'All' }, ...categories.map(c => ({ slug: c.slug, name: c.name }))]
 
 export default function Featured() {
   const [active, setActive] = useState('all')
@@ -15,6 +15,7 @@ export default function Featured() {
     [active],
   )
   const move = (dir: number) => rail.current?.scrollBy({ left: dir * 320, behavior: 'smooth' })
+  useEffect(() => { rail.current?.scrollTo({ left: 0, behavior: 'auto' }) }, [active])
 
   return (
     <section className="section" id="featured">
@@ -25,9 +26,6 @@ export default function Featured() {
         <Link to="/shop" className="text-link">VIEW THE COLLECTION <ArrowUpRight size={16} /></Link>
       </Reveal>
 
-      <p className="container catalog-data-note" role="note">
-        Product prices and availability are sample catalogue data. Confirm current details with EVER GADGET before ordering.
-      </p>
 
       <div className="container featured__tabs">
         <div className="chips" role="tablist" aria-label="Featured categories">
@@ -43,8 +41,8 @@ export default function Featured() {
           ))}
         </div>
         <div className="rail-controls">
-          <button type="button" onClick={() => move(-1)} aria-label="Previous products"><ArrowLeft size={18} /></button>
-          <button type="button" onClick={() => move(1)} aria-label="Next products"><ArrowRight size={18} /></button>
+          <button type="button" onClick={() => move(-1)} aria-label="Previous featured products">PREV</button>
+          <button type="button" onClick={() => move(1)} aria-label="Next featured products">NEXT</button>
         </div>
       </div>
 

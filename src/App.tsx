@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef } from 'react'
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion'
-import { Routes, Route, Link, useLocation, useNavigationType } from 'react-router-dom'
+import { Routes, Route, Link, Navigate, useLocation, useNavigationType, useParams } from 'react-router-dom'
 import Header from './components/Header'
 import MobileTabBar from './components/MobileTabBar'
 import Footer from './components/Footer'
@@ -9,11 +9,15 @@ import SmoothScroll from './components/SmoothScroll'
 import PageSkeleton from './components/PageSkeleton'
 import PWAInstallPrompt from './components/PWAInstallPrompt'
 import CartFlyToBag from './components/CartFlyToBag'
+import CompareTray from './components/CompareTray'
+import PremiumPointer from './components/PremiumPointer'
 import { useColorMorph } from './lib/useColorMorph'
 import { useTilt } from './lib/useTilt'
 
 const Home = lazy(() => import('./pages/Home'))
 const Catalog = lazy(() => import('./pages/Catalog'))
+const CategoriesPage = lazy(() => import('./pages/CategoriesPage'))
+const SearchPage = lazy(() => import('./pages/SearchPage'))
 const ProductPage = lazy(() => import('./pages/ProductPage'))
 const Cart = lazy(() => import('./pages/Cart'))
 const Checkout = lazy(() => import('./pages/Checkout'))
@@ -22,6 +26,27 @@ const Info = lazy(() => import('./pages/Info'))
 const Compare = lazy(() => import('./pages/Compare'))
 const FindGadget = lazy(() => import('./pages/FindGadget'))
 const OrderTracking = lazy(() => import('./pages/OrderTracking'))
+
+const legacyCategoryRedirects: Record<string, string> = {
+  smartphones: '/category/mobile-audio?type=smartphones',
+  laptops: '/category/computer-gaming?type=laptops',
+  tablets: '/category/mobile-audio?type=tablets',
+  smartwatches: '/category/smart-security?type=smart-watches',
+  headphones: '/category/mobile-audio?group=earphones-headphones',
+  speakers: '/category/mobile-audio?group=speakers-microphones',
+  gaming: '/category/computer-gaming?group=gaming-gear',
+  'keyboards-mice': '/category/computer-gaming?group=input-peripherals',
+  cameras: '/category/smart-security?type=digital-action-cameras',
+  'smart-home': '/category/smart-security?group=smart-home',
+  power: '/category/mobile-audio?group=charging-power',
+  accessories: '/category/mobile-audio',
+}
+function CategoryRoute() {
+  const { slug = '' } = useParams()
+  return legacyCategoryRedirects[slug]
+    ? <Navigate replace to={legacyCategoryRedirects[slug]} />
+    : <Catalog />
+}
 
 function RouteContent() {
   const location = useLocation()
@@ -76,8 +101,9 @@ function RouteContent() {
           <Routes location={location}>
             <Route path="/" element={<Home />} />
             <Route path="/shop" element={<Catalog />} />
-            <Route path="/category/:slug" element={<Catalog />} />
-            <Route path="/search" element={<Catalog />} />
+            <Route path="/categories" element={<CategoriesPage />} />
+            <Route path="/category/:slug" element={<CategoryRoute />} />
+            <Route path="/search" element={<SearchPage />} />
             <Route path="/product/:slug" element={<ProductPage />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/checkout" element={<Checkout />} />
@@ -98,6 +124,7 @@ export default function App() {
   useColorMorph()
   useTilt()
   return <>
+    <PremiumPointer />
     <SmoothScroll />
     <ScrollToTop />
     <Header />
@@ -106,5 +133,6 @@ export default function App() {
     <MobileTabBar />
     <PWAInstallPrompt />
     <CartFlyToBag />
+    <CompareTray />
   </>
 }

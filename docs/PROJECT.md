@@ -16,10 +16,7 @@ EVER GADGET will be a premium, modern and immersive
 online shopping platform for gadgets and electronics.
 
 The goal is not to create another ordinary e-commerce
-website. The platform should deliver an experience
-that combines the visual quality of a premium
-international technology brand with the usability
-of a modern mobile shopping application.
+website. The platform should deliver a premium desktop storefront and a distinct, carefully refined mobile shopping-app experience. Mobile is not a scaled-down desktop layout.
 
 The website should feel immersive, interactive,
 fast, elegant and effortless to use.
@@ -526,3 +523,13 @@ The central source is `src/data/business.json`. Use this single record for publi
 - Business hours: Always open. Service: Delivery.
 
 The supplied recommendation figure (100% recommend, 8 reviews) is not emitted as aggregate-rating structured data or published as a verified review claim until its source/platform is confirmed. No map coordinates, branch, registration or licence details are asserted.
+
+
+## Current visual direction (r16)
+The approved customer-facing theme is **Dark Amber**: warm charcoal surfaces, vivid orange primary actions, golden-amber highlights and restrained burnt-orange hero ambience. This supersedes the former Midnight Navy + Electric Blue palette for current UI tokens. Desktop composition is preserved; mobile uses its own touch-first refinement layer. No new feature scope is introduced.
+
+
+## r17 — approved storefront upgrade scope
+The owner approved the `EVER GADGET: Storefront UI/UX, Category and Feature Upgrade` specification. It supersedes the r16 desktop-preservation/no-new-feature restriction for the explicitly listed storefront work. The four implementation phases are: (1) taxonomy/data/store/redirect/SEO; (2) desktop and mobile navigation, category browser and search; (3) listing filters, product cards and product page; (4) homepage, cart enquiry and listed bug fixes/polish. No unrelated feature, backend, login, real payment, courier integration or admin panel is added.
+
+The active catalogue retains the same 24 products, IDs and slugs, now with four-level main/group/type classification. Product imagery uses local `/img/products/<slug>/` paths and labelled placeholders until approved photos arrive. Prices and availability remain sample data.

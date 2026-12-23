@@ -1,0 +1,764 @@
+/*
+  EVER GADGET — Mobile-native refinement layer
+  Scope: <= 899px only. Desktop composition remains owned by the existing stylesheets.
+  Motion is limited to transform/opacity; reduced-motion users get static states.
+*/
+@media (max-width: 899px) {
+  :root {
+    --header-h: 58px;
+    --gutter: 16px;
+    --mobile-tabs-size: 70px;
+    --mobile-control-size: 46px;
+  }
+
+  html {
+    scroll-padding-top: calc(var(--header-h) + 14px);
+  }
+
+  body {
+    overscroll-behavior-y: auto;
+    padding-bottom: calc(var(--mobile-tabs-size) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .container {
+    width: min(100% - 2 * var(--gutter), var(--max));
+  }
+
+  /* Compact app-like top bar */
+  .site-header__bar {
+    height: var(--header-h);
+    gap: 8px;
+  }
+
+  .site-header__menu,
+  .site-header__actions .icon-btn {
+    width: var(--mobile-control-size);
+    height: var(--mobile-control-size);
+    flex: none;
+  }
+
+  .site-header__menu {
+    margin-left: -6px;
+  }
+
+  .site-header .brand {
+    min-width: 0;
+    gap: 6px;
+  }
+
+  .site-header .brand__name {
+    font-size: 0.82rem;
+    letter-spacing: 0.065em;
+    white-space: nowrap;
+  }
+
+  .site-header .brand__logo {
+    max-width: 142px;
+    max-height: 32px;
+  }
+
+  .site-header__actions {
+    gap: 0;
+  }
+
+  /* Wishlist is already reachable from the five-item mobile tab bar. */
+  .site-header__actions a[aria-label^="Wishlist"] {
+    display: none;
+  }
+
+  /* Mobile navigation is provided by the existing bottom bar and menu sheet. */
+  .site-nav {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: grid;
+    gap: 4px;
+  }
+
+  .mobile-menu a {
+    display: flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px;
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-text-dim);
+    font-size: 0.98rem;
+    font-weight: 650;
+  }
+
+  .mobile-menu a:last-child {
+    border-bottom: 0;
+  }
+
+  .mobile-menu a.active {
+    color: var(--color-accent-soft);
+  }
+
+  /* Search becomes a focused app-like panel, not a page-pushing dropdown. */
+  .search-bar {
+    position: fixed;
+    z-index: var(--z-sheet);
+    top: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+    right: 0;
+    bottom: calc(var(--mobile-tabs-size) + env(safe-area-inset-bottom, 0px));
+    left: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 10px 0 22px;
+    border-top: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+    border-radius: 0 0 22px 22px;
+    background: var(--color-bg-elevated);
+    box-shadow: 0 22px 60px rgb(0 0 0 / 0.38);
+    animation: mobile-search-in 180ms var(--ease-out) both;
+  }
+
+  .search-bar .container {
+    width: min(100% - 28px, 640px);
+  }
+
+  .predictive-search {
+    gap: 16px;
+    padding: 8px 0;
+  }
+
+  .predictive-search__input {
+    min-height: 54px;
+    border-radius: 16px;
+    background: var(--color-surface-2);
+  }
+
+  .predictive-search__input input {
+    min-height: 50px;
+    font-size: 16px;
+  }
+
+  .predictive-search__input button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .predictive-search__voice {
+    gap: 8px;
+  }
+
+  .predictive-search__voice button,
+  .predictive-search__recents button {
+    min-height: 42px;
+  }
+
+  .predictive-search__results > a {
+    min-height: 62px;
+    padding: 8px 4px;
+  }
+
+  /* Bottom navigation: compact, thumb-first, safe-area aware. */
+  .mobile-tabs {
+    min-height: var(--mobile-tabs-size);
+    padding: 6px max(8px, env(safe-area-inset-left, 0px))
+      calc(6px + env(safe-area-inset-bottom, 0px));
+    border-top-color: var(--color-line-strong);
+    background: color-mix(in srgb, var(--color-bg-elevated) 94%, transparent);
+  }
+
+  .mobile-tabs__item {
+    min-height: 54px;
+    touch-action: manipulation;
+    gap: 2px;
+    border-radius: 14px;
+  }
+
+  .mobile-tabs__icon {
+    width: 44px;
+    height: 28px;
+    border-radius: 999px;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .mobile-tabs__item.is-active .mobile-tabs__icon {
+    background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+    transform: translateY(-1px);
+  }
+
+  .mobile-tabs__item.is-active .mobile-tabs__icon svg {
+    color: var(--color-accent-soft);
+    stroke-width: 2.1;
+  }
+
+  .mobile-tabs__label {
+    font-size: 9px;
+    font-weight: 650;
+    letter-spacing: 0;
+  }
+
+  .mobile-tabs__item.is-active .mobile-tabs__label {
+    color: var(--color-text);
+  }
+
+  /* App-like page rhythm. */
+  .page {
+    min-height: 62svh;
+    padding-top: 24px;
+    padding-bottom: 28px;
+  }
+
+  .page-head {
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .page-head h1 {
+    font-size: clamp(2rem, 8.5vw, 3.2rem);
+    line-height: 1.02;
+  }
+
+  .page-head .eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.13em;
+  }
+
+  .page-head p:not(.eyebrow) {
+    font-size: 0.91rem;
+    line-height: 1.55;
+  }
+
+  .section {
+    padding-top: 50px;
+  }
+
+  .section__head {
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .section__head h2 {
+    margin-top: 0;
+    font-size: clamp(1.7rem, 7vw, 2.35rem);
+  }
+
+  .section__head .text-link {
+    flex: none;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+
+  .rail {
+    gap: 12px;
+    padding-top: 4px;
+    padding-bottom: 18px;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x proximity;
+  }
+
+  .category-tile {
+    width: min(76vw, 286px);
+    height: min(94vw, 340px);
+    border-radius: 18px;
+  }
+
+  .category-tile__bottom {
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
+  }
+
+  .category-tile h3 {
+    font-size: 1.02rem;
+  }
+
+  .rail__item {
+    width: min(66vw, 248px);
+  }
+
+  /* Product cards: persistent, visible touch controls with no hover dependency. */
+  .grid {
+    gap: 10px;
+  }
+
+  .product-card {
+    border-radius: 16px;
+  }
+
+  .product-card__media {
+    border-radius: 15px 15px 0 0;
+  }
+
+  .product-card__body {
+    gap: 6px;
+    padding: 10px 10px 12px;
+  }
+
+  .product-card__meta {
+    min-height: 12px;
+    font-size: 9px;
+    letter-spacing: 0.035em;
+  }
+
+  .product-card h3 {
+    font-size: 0.84rem;
+    line-height: 1.28;
+  }
+
+  .price-row {
+    gap: 3px 6px;
+  }
+
+  .price-row strong {
+    font-size: 0.94rem;
+  }
+
+  .price-row del {
+    font-size: 0.7rem;
+  }
+
+  .off {
+    font-size: 9px;
+  }
+
+  .wish-btn,
+  .compare-btn,
+  .quick-view {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-line);
+    background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+    color: var(--color-text);
+  }
+
+  .wish-btn {
+    top: 7px;
+    right: 7px;
+  }
+
+  .compare-btn {
+    position: absolute;
+    z-index: 2;
+    top: 50px;
+    right: 7px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+  }
+
+  .compare-btn.is-on {
+    border-color: var(--color-accent);
+    color: var(--color-accent-soft);
+    background: color-mix(in srgb, var(--color-accent) 16%, var(--color-bg));
+  }
+
+  .quick-add {
+    right: 52px;
+    bottom: 7px;
+    left: 7px;
+    min-height: 38px;
+    gap: 6px;
+    border-radius: 12px;
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    font-size: 10px;
+  }
+
+  .quick-view {
+    right: 7px;
+    bottom: 7px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  }
+
+  .product-card__gesture-hint {
+    color: var(--color-muted);
+    font-size: 8px;
+    line-height: 1.35;
+  }
+
+  /* Category and filter controls. */
+  .toolbar {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .toolbar__filter-trigger {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 14px;
+    background: var(--color-surface);
+  }
+
+  .filter-sheet__categories a {
+    min-height: 48px;
+    border-radius: 12px;
+  }
+
+  /* Product detail: immersive image first, clear buying controls. */
+  .crumbs {
+    margin-bottom: 14px;
+    font-size: 10px;
+  }
+
+  .pdp {
+    gap: 22px;
+  }
+
+  .pdp-gallery__stage {
+    border-radius: 20px;
+    aspect-ratio: 0.98;
+    background: radial-gradient(circle at 50% 42%, var(--color-surface-2), var(--color-surface));
+  }
+
+  .pdp-gallery__zoom {
+    width: 42px;
+    height: 42px;
+  }
+
+  .pdp-gallery__thumbs {
+    gap: 8px;
+    padding-top: 8px;
+    scroll-snap-type: x proximity;
+  }
+
+  .pdp-gallery__thumbs button {
+    width: 62px;
+    height: 62px;
+    border-radius: 12px;
+    scroll-snap-align: start;
+  }
+
+  .pdp__info {
+    gap: 13px;
+  }
+
+  .pdp__info h1 {
+    font-size: clamp(1.8rem, 7.5vw, 2.6rem);
+    line-height: 1.06;
+  }
+
+  .pdp__desc {
+    font-size: 0.93rem;
+    line-height: 1.65;
+  }
+
+  .pdp__buy {
+    gap: 8px;
+  }
+
+  .pdp__buy .btn {
+    min-height: 50px;
+    flex-basis: 100%;
+  }
+
+  .pdp-sticky-buy {
+    right: 10px;
+    bottom: calc(var(--mobile-tabs-size) + 10px + env(safe-area-inset-bottom, 0px));
+    left: 10px;
+    min-height: 66px;
+    padding: 9px 10px;
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--color-bg-elevated) 96%, transparent);
+    box-shadow: 0 12px 34px rgb(0 0 0 / 0.42);
+  }
+
+  .pdp-sticky-buy .btn {
+    min-height: 44px;
+    padding-inline: 13px;
+    border-radius: 13px;
+    font-size: 10px;
+  }
+
+  /* Cart and checkout controls sized for touch and one-hand use. */
+  .cart {
+    gap: 18px;
+  }
+
+  .cart__items {
+    gap: 10px;
+  }
+
+  .cart-item {
+    gap: 10px;
+    padding: 10px;
+    border-radius: 16px;
+  }
+
+  .cart-item__img {
+    width: 76px;
+    height: 76px;
+    border-radius: 12px;
+  }
+
+  .cart-item__info h3 {
+    font-size: 0.87rem;
+    line-height: 1.25;
+  }
+
+  .cart-item__info strong {
+    font-size: 0.9rem;
+  }
+
+  .qty {
+    gap: 0;
+    min-height: 40px;
+    border-radius: 12px;
+  }
+
+  .qty button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .summary {
+    gap: 13px;
+    padding: 17px;
+    border-radius: 18px;
+  }
+
+  .summary .btn {
+    width: 100%;
+    min-height: 52px;
+    border-radius: 14px;
+  }
+
+  .form {
+    gap: 14px;
+  }
+
+  .form label {
+    gap: 7px;
+  }
+
+  .form input:not([type='radio']),
+  .form select,
+  .form textarea {
+    min-height: 50px;
+    padding: 12px 14px;
+    border-radius: 13px;
+    font-size: 16px;
+  }
+
+  .form textarea {
+    min-height: 104px;
+  }
+
+  .form fieldset {
+    gap: 8px;
+    padding: 15px;
+    border-radius: 15px;
+  }
+
+  .form .radio {
+    min-height: 42px;
+  }
+
+  /* Comparison and quiz remain functional without desktop-sized columns. */
+  .compare-products {
+    gap: 8px;
+  }
+
+  .compare-product {
+    padding: 9px;
+    border-radius: 14px;
+  }
+
+  .compare-product h3 {
+    font-size: 10px;
+  }
+
+  .compare-product__remove {
+    width: 44px;
+    height: 44px;
+  }
+
+  .quiz-card {
+    gap: 20px;
+    padding: 17px;
+    border-radius: 18px;
+  }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quiz-options button {
+    min-height: 46px;
+    border-radius: 13px;
+  }
+
+  /* Sheets feel like native surfaces and clear the device home indicator. */
+  .bottom-sheet__panel {
+    max-height: calc(92dvh - env(safe-area-inset-top, 0px));
+    border-radius: 24px 24px 0 0;
+    border-color: var(--color-line-strong);
+    background: var(--color-bg-elevated);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .bottom-sheet__grab-row {
+    min-height: 42px;
+  }
+
+  .bottom-sheet__close {
+    width: 44px;
+    height: 44px;
+    top: 0;
+    right: 10px;
+  }
+
+  .bottom-sheet__grab {
+    width: 84px;
+    height: 34px;
+  }
+
+  .bottom-sheet__grab span {
+    width: 38px;
+    height: 4px;
+    background: var(--color-muted);
+  }
+
+  .bottom-sheet__heading {
+    padding: 0 18px 14px;
+  }
+
+  .bottom-sheet__heading h2 {
+    font-size: 1.2rem;
+  }
+
+  .bottom-sheet__body {
+    padding: 0 18px 20px;
+  }
+
+  .empty-page {
+    min-height: 52svh;
+    padding-block: 64px;
+  }
+
+  .site-footer {
+    margin-top: 58px;
+    padding-top: 40px;
+    padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .site-footer__main {
+    gap: 26px 18px;
+  }
+
+  .site-footer__bottom {
+    gap: 10px;
+    margin-top: 32px;
+    padding-block: 18px;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+
+  .catalog-data-note {
+    margin-bottom: 16px;
+    padding: 11px 12px;
+    border-radius: 0 12px 12px 0;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  :root {
+    --gutter: 14px;
+    --mobile-tabs-size: 68px;
+  }
+
+  .site-header .brand__name {
+    font-size: 0.75rem;
+  }
+
+  .site-header__actions .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .product-card__body {
+    padding-inline: 8px;
+  }
+
+  .product-card h3 {
+    font-size: 0.79rem;
+  }
+
+  .mobile-tabs__label {
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-tabs__icon,
+  .product-card__media img {
+    transition: none;
+  }
+
+  .product-card:hover .product-card__media img {
+    transform: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .mobile-menu-sheet .bottom-sheet__panel {
+    max-height: min(78dvh, 620px);
+  }
+}
+
+@media (min-width: 900px) {
+  .mobile-menu-sheet {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .icon-btn,
+  .btn,
+  .qty button,
+  .wish-btn,
+  .compare-btn,
+  .quick-view,
+  .mobile-tabs__item {
+    touch-action: manipulation;
+  }
+
+  .quick-add:active,
+  .compare-btn:active,
+  .quick-view:active {
+    transform: scale(0.96);
+  }
+
+  .product-card__gesture-status {
+    position: absolute;
+    z-index: 4;
+    right: 8px;
+    bottom: 52px;
+    left: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background: var(--color-bg-elevated);
+    color: var(--color-text);
+    font-size: 10px;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+  }
+
+  .mobile-menu-sheet .mobile-menu a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@keyframes mobile-search-in {
+  from { opacity: 0; transform: translate3d(0, -8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-bar {
+    animation: none;
+  }
+}

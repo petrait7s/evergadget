@@ -1,14 +1,14 @@
 {
   "id": "/",
-  "name": "EVER GADGET \u2014 Discover Your Next Gadget",
+  "name": "EVER GADGET — Discover Your Next Gadget",
   "short_name": "EVER GADGET",
   "description": "Shop premium gadgets, electronics and accessories at EVER GADGET in Bangladesh.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#07152d",
-  "theme_color": "#07152d",
+  "background_color": "#110e0d",
+  "theme_color": "#110e0d",
   "icons": [
     {
       "src": "/icon-192.png",

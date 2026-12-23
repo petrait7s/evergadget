@@ -1,42 +1,40 @@
-/* ===== GADGETVERSE DESIGN TOKENS =====
-   Theme: Midnight Navy + Electric Blue. ALL colors live in this file; every other stylesheet
-   consumes them via var(--color-*) / color-mix(). To re-skin, edit ONLY this file.
-   `static` => every variable is always emitted (JS reads --tone-* at runtime). */
+/* ===== EVER GADGET DESIGN TOKENS =====
+   Theme: Dark Amber. All theme colours are defined here; component styles consume semantic tokens.
+   Scroll tones remain plain hex because useColorMorph reads them at runtime. */
 @theme static {
   /* brand palette */
-  --color-primary: #0a4fb8;
-  --color-navy-deep: #07152d;
-  --color-navy: #102b55;
-  --color-electric: #2563eb;
-  --color-sky: #60a5fa;
-  --color-soft-white: #eaf2ff;
+  --color-primary: #f46304;
+  --color-navy-deep: #110e0d;
+  --color-navy: #2b1a13;
+  --color-electric: #f46304;
+  --color-sky: #fead0f;
+  --color-soft-white: #fff4e9;
 
   /* semantic */
-  --color-bg: #07152d;
-  --color-bg-elevated: #0a1c3a;
-  --color-surface: rgb(234 242 255 / 0.055);
-  --color-surface-2: rgb(234 242 255 / 0.1);
-  --color-line: rgb(234 242 255 / 0.11);
-  --color-line-strong: rgb(234 242 255 / 0.22);
-  --color-text: #eaf2ff;
-  --color-text-dim: #a9bcdf;
-  --color-muted: #7b93bb;
-  --color-accent: #2563eb;
-  --color-accent-soft: #60a5fa;
-  --color-accent-ink: #eaf2ff;
-  --color-danger: #ff7b8a;
-  --color-ok: #5fd39a;
+  --color-bg: #110e0d;
+  --color-bg-elevated: #1a130f;
+  --color-surface: rgb(255 244 233 / 0.045);
+  --color-surface-2: rgb(255 244 233 / 0.085);
+  --color-line: rgb(255 244 233 / 0.105);
+  --color-line-strong: rgb(255 244 233 / 0.2);
+  --color-text: #fff4e9;
+  --color-text-dim: #c8b8ad;
+  --color-muted: #97877d;
+  --color-accent: #f46304;
+  --color-accent-soft: #fead0f;
+  --color-accent-ink: #1a100b;
+  --color-danger: #ff7568;
+  --color-ok: #8acb9d;
 
-  /* scroll color-morph tones (must stay plain hex: parsed by JS) */
-  --tone-deep: #07152d;
-  --tone-mid: #0c2350;
-  --tone-royal: #0b3b85;
+  /* warm scroll colour-morph tones (plain hex parsed by JS) */
+  --tone-deep: #110e0d;
+  --tone-mid: #1e130f;
+  --tone-royal: #32170e;
 
   --font-sans: 'Plus Jakarta Sans Variable', 'Hind Siliguri', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 :root {
-  /* live page background, animated by useColorMorph (falls back to deep navy) */
   --page-bg: var(--tone-deep);
 
   --header-h: 64px;
@@ -48,9 +46,9 @@
   --radius-lg: 24px;
   --radius-pill: 999px;
 
-  --shadow-card: 0 18px 40px -18px rgb(2 8 22 / 0.7);
-  --shadow-glow: 0 0 44px -8px color-mix(in srgb, var(--color-accent) 55%, transparent);
-  --shadow-curtain: 0 -26px 60px -24px rgb(2 8 22 / 0.8);
+  --shadow-card: 0 18px 40px -18px rgb(0 0 0 / 0.72);
+  --shadow-glow: 0 0 38px -12px color-mix(in srgb, var(--color-accent) 42%, transparent);
+  --shadow-curtain: 0 -26px 60px -24px rgb(0 0 0 / 0.82);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 160ms;

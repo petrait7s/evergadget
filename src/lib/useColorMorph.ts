@@ -24,7 +24,7 @@ export function useColorMorph() {
     if (prefersReducedMotion()) return
 
     const css = getComputedStyle(root)
-    const fallback = css.getPropertyValue('--tone-deep') || '#07152d'
+    const fallback = css.getPropertyValue('--tone-deep').trim() || css.getPropertyValue('--color-bg').trim()
     const tone = (n: string) => parse(css.getPropertyValue(`--tone-${n}`) || fallback)
     const items = [...document.querySelectorAll<HTMLElement>('[data-tone]')].map(el => ({ el, color: tone(el.dataset.tone || 'deep') }))
     if (items.length < 2) return

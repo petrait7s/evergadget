@@ -53,3 +53,19 @@ html.lenis, html.lenis body { height: auto; }
 /* Inside a lifted curtain the radius already provides top breathing room: tighten legacy section spacing */
 .curtain--lift .section { padding-top: clamp(20px, 3.5vw, 48px); }
 .curtain--lift .promo { margin-top: clamp(20px, 3.5vw, 48px); }
+
+/* Minimal desktop pointer treatment. The native pointer remains on touch/reduced-motion devices. */
+.premium-pointer { position: fixed; z-index: 9999; top: 0; left: 0; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgb(254 173 15 / .55); border-radius: 50%; pointer-events: none; opacity: 0; transform: translate3d(var(--pointer-x, -100px), var(--pointer-y, -100px), 0) translate(-50%, -50%); transition: width 180ms ease, height 180ms ease, border-color 180ms ease, opacity 160ms ease; }
+.premium-pointer > span { width: 5px; height: 5px; border-radius: 50%; background: var(--color-accent-soft); box-shadow: 0 0 14px rgb(254 173 15 / .6); }
+.has-premium-pointer .premium-pointer { opacity: 1; }
+.has-premium-pointer .premium-pointer.is-hidden { opacity: 0; }
+.premium-pointer.is-interactive { width: 48px; height: 48px; border-color: var(--color-accent); }
+.has-premium-pointer, .has-premium-pointer body, .has-premium-pointer a, .has-premium-pointer button { cursor: none; }
+.magnetic-cta { will-change: transform; transition: transform 220ms var(--ease-out), background 160ms ease, box-shadow 320ms ease; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .magnetic-cta:hover { transform: translateY(-2px); }
+}
+@media (max-width: 899px), (prefers-reduced-motion: reduce) {
+  .premium-pointer { display: none; }
+  .has-premium-pointer, .has-premium-pointer body, .has-premium-pointer a, .has-premium-pointer button { cursor: auto; }
+}

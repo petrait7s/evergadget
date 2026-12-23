@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { Product } from '../types'
+import { productById } from '../data/products'
 
 export interface CartItem { product: Product; quantity: number }
 export interface DemoOrder {
@@ -23,6 +24,15 @@ export interface AlertSubscription {
   type: 'price-drop' | 'back-in-stock'
   createdAt: string
 }
+interface PersistedCartItem { productId: number; quantity: number }
+type PersistedStore = {
+  cart?: PersistedCartItem[] | Array<{ product: Product; quantity: number }>
+  wishlist?: number[]
+  recentSearches?: string[]
+  compareIds?: number[]
+  selectedDistrict?: string
+  recentlyViewed?: number[]
+}
 
 interface StoreState {
   cart: CartItem[]
@@ -30,6 +40,8 @@ interface StoreState {
   search: string
   recentSearches: string[]
   compareIds: number[]
+  selectedDistrict: string
+  recentlyViewed: number[]
   demoOrders: DemoOrder[]
   alertSubscriptions: AlertSubscription[]
   addToCart: (product: Product) => void
@@ -40,8 +52,20 @@ interface StoreState {
   setSearch: (value: string) => void
   addRecentSearch: (value: string) => void
   toggleCompare: (id: number) => void
+  setSelectedDistrict: (district: string) => void
+  addRecentlyViewed: (id: number) => void
   createDemoOrder: (order: DemoOrder) => void
   addAlertSubscription: (subscription: AlertSubscription) => void
+}
+
+const rebuildCart = (persisted?: PersistedStore['cart']): CartItem[] => {
+  if (!Array.isArray(persisted)) return []
+  return persisted.flatMap(item => {
+    const id = 'productId' in item ? item.productId : item.product?.id
+    const product = productById(Number(id))
+    const quantity = Math.max(1, Math.floor(Number(item.quantity) || 1))
+    return product ? [{ product, quantity }] : []
+  })
 }
 
 export const useStore = create<StoreState>()(
@@ -52,25 +76,28 @@ export const useStore = create<StoreState>()(
       search: '',
       recentSearches: [],
       compareIds: [],
+      selectedDistrict: '',
+      recentlyViewed: [],
       demoOrders: [],
       alertSubscriptions: [],
-      addToCart: product => set(s => {
-        const existing = s.cart.find(i => i.product.id === product.id)
+      addToCart: product => set(state => {
+        const current = productById(product.id) ?? product
+        const existing = state.cart.find(item => item.product.id === current.id)
         return {
           cart: existing
-            ? s.cart.map(i => i.product.id === product.id ? { ...i, quantity: i.quantity + 1 } : i)
-            : [...s.cart, { product, quantity: 1 }],
+            ? state.cart.map(item => item.product.id === current.id ? { ...item, product: current, quantity: item.quantity + 1 } : item)
+            : [...state.cart, { product: current, quantity: 1 }],
         }
       }),
-      updateQuantity: (id, quantity) => set(s => ({
+      updateQuantity: (id, quantity) => set(state => ({
         cart: quantity < 1
-          ? s.cart.filter(i => i.product.id !== id)
-          : s.cart.map(i => i.product.id === id ? { ...i, quantity } : i),
+          ? state.cart.filter(item => item.product.id !== id)
+          : state.cart.map(item => item.product.id === id ? { ...item, product: productById(id) ?? item.product, quantity } : item),
       })),
-      removeFromCart: id => set(s => ({ cart: s.cart.filter(i => i.product.id !== id) })),
+      removeFromCart: id => set(state => ({ cart: state.cart.filter(item => item.product.id !== id) })),
       clearCart: () => set({ cart: [] }),
-      toggleWishlist: id => set(s => ({
-        wishlist: s.wishlist.includes(id) ? s.wishlist.filter(x => x !== id) : [...s.wishlist, id],
+      toggleWishlist: id => set(state => ({
+        wishlist: state.wishlist.includes(id) ? state.wishlist.filter(value => value !== id) : [...state.wishlist, id],
       })),
       setSearch: search => set({ search }),
       addRecentSearch: value => set(state => {
@@ -82,29 +109,48 @@ export const useStore = create<StoreState>()(
           ? state.compareIds.filter(item => item !== id)
           : state.compareIds.length < 3 ? [...state.compareIds, id] : [...state.compareIds.slice(1), id],
       })),
+      setSelectedDistrict: selectedDistrict => set({ selectedDistrict }),
+      addRecentlyViewed: id => set(state => ({ recentlyViewed: [id, ...state.recentlyViewed.filter(item => item !== id)].slice(0, 12) })),
       createDemoOrder: order => set(state => ({ demoOrders: [order, ...state.demoOrders].slice(0, 20) })),
       addAlertSubscription: subscription => set(state => ({
         alertSubscriptions: [subscription, ...state.alertSubscriptions.filter(item => !(item.productId === subscription.productId && item.type === subscription.type))],
       })),
     }),
     {
-      // v3: retain shopping preferences only. Customer contact/address data and alert emails
-      // must not be written to persistent browser storage in this frontend-only demo.
       name: 'gadgetverse-store-v3',
-      version: 3,
+      version: 4,
       migrate: persistedState => {
-        const persisted = persistedState as Partial<StoreState>
-        return { ...persisted, demoOrders: [], alertSubscriptions: [] } as StoreState
+        const persisted = persistedState as PersistedStore
+        return {
+          cart: rebuildCart(persisted.cart),
+          wishlist: Array.isArray(persisted.wishlist) ? persisted.wishlist : [],
+          recentSearches: Array.isArray(persisted.recentSearches) ? persisted.recentSearches : [],
+          compareIds: Array.isArray(persisted.compareIds) ? persisted.compareIds : [],
+          selectedDistrict: typeof persisted.selectedDistrict === 'string' ? persisted.selectedDistrict : '',
+          recentlyViewed: Array.isArray(persisted.recentlyViewed) ? persisted.recentlyViewed : [],
+        } as StoreState
       },
-      partialize: s => ({
-        cart: s.cart,
-        wishlist: s.wishlist,
-        recentSearches: s.recentSearches,
-        compareIds: s.compareIds,
-      }),
+      partialize: state => ({
+        cart: state.cart.map(item => ({ productId: item.product.id, quantity: item.quantity })),
+        wishlist: state.wishlist,
+        recentSearches: state.recentSearches,
+        compareIds: state.compareIds,
+        selectedDistrict: state.selectedDistrict,
+        recentlyViewed: state.recentlyViewed,
+      }) as unknown as StoreState,
+      merge: (persistedState, currentState) => {
+        const persisted = persistedState as PersistedStore
+        return {
+          ...currentState,
+          cart: rebuildCart(persisted.cart),
+          wishlist: Array.isArray(persisted.wishlist) ? persisted.wishlist : currentState.wishlist,
+          recentSearches: Array.isArray(persisted.recentSearches) ? persisted.recentSearches : currentState.recentSearches,
+          compareIds: Array.isArray(persisted.compareIds) ? persisted.compareIds : currentState.compareIds,
+          selectedDistrict: typeof persisted.selectedDistrict === 'string' ? persisted.selectedDistrict : '',
+          recentlyViewed: Array.isArray(persisted.recentlyViewed) ? persisted.recentlyViewed : currentState.recentlyViewed,
+        }
+      },
       onRehydrateStorage: () => {
-        // Remove the previous persisted store, which may contain demo customer names,
-        // phone numbers, delivery addresses and alert email addresses.
         try {
           localStorage.removeItem('gadgetverse-store-v2')
         } catch {
@@ -115,5 +161,5 @@ export const useStore = create<StoreState>()(
   ),
 )
 
-export const useCartCount = () => useStore(s => s.cart.reduce((n, i) => n + i.quantity, 0))
-export const useCartTotal = () => useStore(s => s.cart.reduce((n, i) => n + i.product.price * i.quantity, 0))
+export const useCartCount = () => useStore(state => state.cart.reduce((count, item) => count + item.quantity, 0))
+export const useCartTotal = () => useStore(state => state.cart.reduce((total, item) => total + (productById(item.product.id)?.price ?? item.product.price) * item.quantity, 0))

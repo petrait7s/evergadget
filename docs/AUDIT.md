@@ -70,3 +70,58 @@ See `docs/PRODUCTION-AUDIT.md` for the full production checklist and owner input
 - Route SEO includes titles/descriptions, Open Graph/Twitter metadata, canonical URLs only for valid HTTPS `VITE_SITE_URL`, noindex for session routes, robots rules and a public-only sitemap.
 - Apache `.htaccess`, Netlify-compatible `_redirects`, and compatible-host `_headers` files added. Deployment instructions are in `docs/DEPLOYMENT.md`.
 - `npm ci` and `npm install` remain blocked by `EAI_AGAIN registry.npmjs.org`; the lockfile still lacks Embla and vite-plugin-pwa. `npx tsc -b`/`npm run build` are not successful because dependencies are missing. Static audit passed 58/58; TS syntax transpilation 49 files; CSS parsing 17 files; SEO fixture 49 shells / 43 public sitemap entries. No browser/Lighthouse/PWA runtime pass is claimed.
+
+
+## r16 — Dark Amber and mobile-native UI/UX refinement
+- Owner approved Dark Amber palette, native-app-inspired mobile experience and preservation of desktop layout.
+- Current palette is centralized in `src/styles/tokens.css`; mobile overrides are isolated in `src/styles/mobile-experience.css` and imported last.
+- Existing mobile tab navigation is retained. The secondary hamburger navigation now uses the existing accessible BottomSheet; search receives a fixed mobile panel treatment.
+- Mobile layout refinement covers header, sections/rails, product cards, product detail/gallery, cart/checkout, compare/quiz, sheets, touch sizing and safe-area spacing. Desktop layout is not restructured.
+- `npm run audit:ui`: 66/66 passed. TypeScript syntax transpilation: 49 files / zero syntax diagnostics. PostCSS: 18 stylesheets / zero parse errors. Text contrast: 17.73:1 primary, 5.56:1 muted against main background.
+- `npm install` remains blocked by `EAI_AGAIN registry.npmjs.org`; package-lock remains unchanged. Strict TypeScript and production build remain blocked by absent dependencies. No browser/mobile visual verification is claimed.
+
+
+## r17 — Approved Storefront Upgrade implementation audit (2026-12-21)
+- Re-audited the r16 source and implemented the owner-approved four-phase storefront upgrade without rebuilding the app or adding dependencies.
+- The 24 catalogue products retain their original IDs and slugs and now use explicit main/group/type taxonomy fields. A TypeScript-AST data check confirmed 24 products, unique IDs/slugs, four categories, 55 unique types and no invalid category/group/type/secondary-type mappings; all 24 prior slugs/order were checked against r16. Four main categories are implemented. The supplied text's 52-type statement conflicts with the 55 distinct product-type entries enumerated in the four-category list; the separate nine-main-category owner list was not in the archive. Five starred types remain owner-confirmation inputs.
+- Zustand persist version 4 migrates v3 cart objects/wishlist/compare state, stores cart product IDs/quantities and rebuilds against the current catalogue. Recently viewed persists product IDs only; selected district is persisted without address/phone/customer details.
+- Desktop mega-menu/search/category row, mobile app-style navigation, category directory, full-page search with Bengali/English voice/synonyms, URL-backed query/filters/sort, listing facets, product card changes, product detail/share/related items, comparison tray, homepage sections, cart district continuity and WhatsApp enquiry are implemented in source.
+- Old category coverflow and wallet variant were removed; product images use local approved-asset paths with named placeholders. No remote stock imagery was retained in the catalogue data.
+- `npm run audit:ui`: 71/71 passed. TypeScript syntax transpilation: 54 TS/TSX files, zero syntax diagnostics. PostCSS: 18 stylesheets, zero parse errors.
+- Dependency installation failed with `EAI_AGAIN` resolving `registry.npmjs.org` for `embla-carousel-react`; `npm ci` timed out once and failed with the same DNS error on a short retry. `package-lock.json` remains unchanged; no successful dependency install. Strict `npx tsc -b` and production build exit 1 because React, Framer Motion, React Router and JSX runtime packages/types are absent. `npm ci` timed out once and then failed with the same DNS error. The AST SEO generator was separately executed against a temporary HTML shell and produced 54 route metadata shells and identified 36 public sitemap routes; actual `sitemap.xml` generation remains deferred until `VITE_SITE_URL` is configured. No browser, Lighthouse or responsive runtime test is claimed.
+- Owner assets still outstanding: 24 product primary images and 3–7 additional gallery views each; three transparent hero cutouts for Sony WH-1000XM5, Ultrabook 14 Laptop and Smart Security Camera; official brand logo/icon exports.
+
+
+## r19 — Homepage layout findings and corrections (2026-12-21)
+
+- Screenshot review found the hero headline could remain on one unbreakable line inside a two-column grid, producing clipping and an apparent unbalanced composition. The copy and visual columns are now explicit and balanced; headline lines wrap naturally and mobile uses one column.
+- Shop by Budget and Shop by Need lacked dedicated component styling, so links rendered as plain text rather than intentional controls. Added restrained card layouts, responsive grids, visible CTAs and reduced-motion behavior.
+- The trust strip had no complete item layout, causing icon/title/detail content to run together. Added distinct icon and copy columns per item.
+- Footer links and contact details lacked a consistent rhythm. Added semantic navigation groups, aligned icon/text contact rows, consistent column gaps and responsive collapse.
+- Static validation: 81/81 UI assertions passed; 54 TS/TSX syntax files transpiled without syntax diagnostics; 18 CSS stylesheets parsed without errors.
+- Strict typecheck/build and browser testing remain unverified because project dependencies are not installed; do not mark release verification complete.
+
+
+## r21 — Screenshot-driven design correction (2026-12-22)
+- Replaced the plain desktop category row with an icon-led four-segment navigation rail. Existing taxonomy labels/routes remain intact. Row height is 56px by default and 58px at 900–1100px; the four segments remain equal-width, with responsive icon/padding values, natural label wrapping, active underline and keyboard focus.
+- Removed the generic `TECHNOLOGY, CONSIDERED` kicker, adjacent line, `CURATED TECHNOLOGY` footnote, `IN FOCUS` caption label, decorative slide index, scroll cue, hero grid/crosshair and concentric ring. Retained the product headline, description, product name, real catalogue image, CTA links and functional PREV/NEXT controls.
+- Replaced the Find My Gadget sparkle icon with a right-arrow action icon. No product data, routes, store state or shopping flow was modified.
+- `npm run audit:ui`: **90/90 passed**. TypeScript syntax transpilation: **55 TS/TSX files, zero syntax diagnostics**. PostCSS: **18/18 stylesheets parsed**.
+- `npm run build` remains blocked at `tsc -b` because required dependencies and React typings are absent. No production build, browser screenshot, mobile visual test or Lighthouse pass is claimed.
+
+
+## r22 screenshot follow-up — header search and footer
+- The prior inline desktop form rendered a magnifier at both the leading edge and submit button. r22 replaces it with one dedicated component and one visible submit icon.
+- Desktop typeahead now shows real product/category matches while typing. Shared search logic supports partial tokens, fuzzy edits, transposed characters, compact model-code entry and existing Bangla synonyms.
+- Keyboard navigation and listbox state are included; the actual browser interaction still needs acceptance testing.
+- Footer layout now uses balanced columns, larger readable link/contact sizing and dedicated tablet/mobile arrangements.
+- `npm run audit:ui` passes 95/95. No browser/device QA, strict typecheck or production build is claimed until dependencies are installed.
+
+
+## r23 mobile-native implementation check (2026-12-22)
+- Static UI audit: **102/102 passed**.
+- TypeScript syntax transpilation: **56/56 TS/TSX files**, zero syntax diagnostics; this is not a strict typecheck.
+- PostCSS: **20/20 stylesheets** parsed without errors.
+- `npm ci --offline`: blocked by uncached `embla-carousel-react`; online `npm ci` timed out while npm registry DNS returned `EAI_AGAIN`.
+- `npm run build`: blocked at `tsc -b` because project dependencies and React typings are absent.
+- Browser/responsive and end-to-end checks: not run; no runtime screenshot or production build is claimed.

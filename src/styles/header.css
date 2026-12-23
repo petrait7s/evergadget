@@ -53,3 +53,13 @@
 @media (prefers-reduced-motion: reduce) {
   .site-header { transition: none; }
 }
+
+/* Compact two-stroke menu morph; no icon-font or additional dependency. */
+.menu-morph-icon { position: relative; display: block; width: 19px; height: 14px; }
+.menu-morph-icon i { position: absolute; left: 0; width: 19px; height: 1.5px; border-radius: 2px; background: currentColor; transition: transform 240ms cubic-bezier(.22,1,.36,1), top 240ms cubic-bezier(.22,1,.36,1), width 180ms ease; }
+.menu-morph-icon i:first-child { top: 3px; }
+.menu-morph-icon i:last-child { top: 10px; width: 13px; }
+.site-header__menu:hover .menu-morph-icon i:last-child { width: 19px; }
+.site-header__menu.is-open .menu-morph-icon i:first-child { top: 6.5px; transform: rotate(45deg); }
+.site-header__menu.is-open .menu-morph-icon i:last-child { top: 6.5px; width: 19px; transform: rotate(-45deg); }
+@media (prefers-reduced-motion: reduce) { .menu-morph-icon i { transition: none; } }

@@ -118,3 +118,127 @@ Budgets: LCP < 2.5s (4G, mid Android), initial JS ≤ 180KB gzip (currently ~135
 - Product/customer demo data is not stored in persistent browser storage: localStorage retains cart/wishlist/search/compare only; previous v2 persisted demo order/customer details are removed. Demo orders and alert preferences exist in page memory only.
 - SEO generation uses the supplied business record and excludes mock product prices/offers/availability/ratings/reviews. Canonical URLs/sitemap are emitted only for a valid HTTPS `VITE_SITE_URL`.
 - Added `docs/DEPLOYMENT.md`, `docs/PRODUCTION-AUDIT.md`, Apache `.htaccess` and static-host `_redirects`. Domain, host, DNS values and official logo remain owner inputs.
+
+
+---
+## Approved UI/UX refinement — r16 (no new phase or task)
+- Owner-approved direction: Dark Amber palette, native-app-inspired mobile experience, preserve desktop composition.
+- Central tokens updated in `src/styles/tokens.css`; mobile-only refinement is isolated in `src/styles/mobile-experience.css` and imported last.
+- Header's secondary mobile navigation now uses the existing accessible BottomSheet; existing five-tab mobile navigation remains the primary mobile navigation.
+- No Phase 0–8 task status is changed by this visual refinement. Dependency/build/browser gates documented in `docs/PROGRESS.md` remain authoritative.
+
+
+---
+## r17 — Approved Storefront Upgrade (current approved scope; 2026-12-21)
+
+The uploaded `EVER GADGET: Storefront UI/UX, Category and Feature Upgrade` specification supersedes the r16 desktop-preservation/no-new-feature note for the explicitly listed requirements below. Do not treat this as permission to implement backend, admin, login, real payments, courier integrations or unrelated features.
+
+### Upgrade Phase 1 — Taxonomy, data, migration and SEO
+- [~] **SU-01** Create the four-main-category `src/data/taxonomy.ts` source of truth with group/type hierarchy, English/Bengali synonyms, icon keys and order; map all 24 existing products with stable explicit IDs/slugs and optional secondary types. Source implementation is present. Owner taxonomy count/master-list confirmation remains open.
+- [~] **SU-02** Redirect all 12 legacy category URLs; migrate Zustand persisted state to version 4 while preserving cart/wishlist/compare; persist cart by product ID and rebuild from current catalogue; replace regex SEO extraction with structured TypeScript AST extraction. Source implementation is present. Build/prerender execution remains blocked by missing dependencies.
+
+### Upgrade Phase 2 — Navigation, categories and search
+- [~] **SU-03** Desktop mega-menu, always-visible search, four-category row, mobile Home/Categories/Search/Cart/Saved navigation, `/categories` directory, search-first `/search`, recent searches, voice controls, bilingual synonyms, typo tolerance, live suggestions and URL query. Source implementation is present; keyboard/hover and responsive browser acceptance remains unverified.
+
+### Upgrade Phase 3 — Listings and product experience
+- [~] **SU-04** URL-backed group/type/brand/price/deal filters and sort; counts and removable chips; mobile filter/sort BottomSheet; revised product cards; mobile gesture model; PDP gallery icon correction, share, related accessories/products; readable compare labels and cross-type warning; desktop compare tray. Source implementation is present; strict type/build and browser acceptance remains unverified.
+
+### Upgrade Phase 4 — Homepage, cart and final listed fixes
+- [~] **SU-05** Shorter three-category hero, four category cards, Shop by Need, Featured All+four category tabs, budget shortcuts, oldPrice-only deals, recently viewed IDs, business-data trust strip, district continuity and WhatsApp order enquiry. Source implementation is present; runtime acceptance remains unverified.
+
+### Verification gates
+- Static `npm run audit:ui`: 71/71 assertions passed after the r17 source changes.
+- TypeScript syntax transpilation: 54 TS/TSX files, zero syntax diagnostics. This is not a strict typecheck.
+- Structured SEO generator test: executed successfully against a temporary `dist/index.html` shell; generated 54 route metadata shells, 4 new main-category pages, 24 product pages and 12 legacy redirect shells. It identified 36 public sitemap routes; `sitemap.xml` is deferred until `VITE_SITE_URL` is configured. Temporary output was removed.
+- PostCSS: 18 stylesheets parsed, zero CSS syntax errors.
+- `npm install --no-audit --no-fund --fetch-retries=0 --fetch-timeout=20000` failed with `EAI_AGAIN` resolving `registry.npmjs.org` for `embla-carousel-react`; package-lock remains unchanged. Do not hand-edit lockfile.
+- `npx tsc -b` and `npm run build` exit 1 because React, Framer Motion, React Router and JSX runtime modules/types are absent; no strict typecheck or Vite production build passed. No browser test at 320/390/768/1366px is claimed.
+- P1-08 product photos and P3-01 transparent cutouts remain owner asset inputs; see `docs/ASSET-CHECKLIST.md`.
+
+**Next gate:** restore registry DNS, run `npm install --no-audit --no-fund`, verify the generated lockfile, then run `npm ci`, `npx tsc -b`, `npm run build`, `npm run audit:ui` and browser journeys at the specified widths. Do not start out-of-scope work.
+
+
+---
+## r18 — Approved homepage interaction refinement (2026-12-21; no new phase/task)
+- Replace visible arrow-symbol carousel controls with text-only `PREV` / `NEXT` labels in Hero, Featured Products and Product Gallery. Remove visible product-gallery image numbering; retain accessible labels, keyboard controls, swipe and existing navigation behavior.
+- Remove the sample-catalogue alert banner from the homepage Featured Products section only. Keep truthful sample-data disclosures on relevant shop/category and product detail pages.
+- Correct Featured Products rail sizing and alignment; reset scroll position when the active category tab changes.
+- Make the full homepage category card navigate to its category route; retain independently clickable group chips and coming-soon enquiry links. Remove the redundant Explore Collection CTA.
+- No new feature, route, dependency or product data. Existing shopping interactions remain in place.
+- **r18 static verification:** `npm run audit:ui` 76/76; TypeScript syntax transpilation 54 files, zero syntax diagnostics; PostCSS 18 stylesheets, zero parse errors. `npm run build` remains blocked at TypeScript because installed React/Vite project dependencies are absent. Browser verification remains pending.
+
+
+---
+
+## r19 — Owner-requested homepage layout polish (2026-12-21)
+
+This is a focused visual correction pass, not a new roadmap phase and not a change to existing P0–P8 task statuses.
+
+- [x] Balance hero copy and product columns; allow hero headline lines to wrap rather than overflow their column.
+- [x] Style Shop by Budget as responsive, restrained animated CTA cards.
+- [x] Style Shop by Need as responsive full-card navigation tiles.
+- [x] Separate and align each delivery/contact trust-strip item.
+- [x] Reorganize footer into clear Explore, Help and Contact columns with aligned contact rows.
+- [x] Add five static regression assertions for these homepage areas.
+- [x] Run static UI audit, TS syntax transpilation and CSS parsing.
+- [ ] Strict TypeScript and production build — blocked by missing dependencies; npm registry recovery remains required.
+- [ ] Desktop/mobile browser visual acceptance — pending; no browser test was run.
+
+---
+
+## Premium UI/UX Transformation — incremental scope (r20, 2026-12-22)
+
+This new owner brief authorizes a site-wide art-direction and interaction refinement while preserving the current Vite/React architecture, product data, routes, state and existing commerce journeys. Implementation is incremental; do not treat the first increment as a finished site-wide redesign.
+
+### Increment 1 — Editorial motion foundation
+- [x] Re-art-direct the homepage hero with existing product data and Dark Amber visual identity.
+- [x] Add Framer Motion scroll-progress parallax with reduced-motion fallback.
+- [x] Add desktop-only custom pointer and magnetic hero CTA.
+- [x] Add progressive verified secondary-image hover and stable product visual layout IDs.
+- [x] Extend static regression audit.
+- [ ] Strict typecheck, production build, browser and responsive verification — blocked by missing dependencies and registry DNS.
+
+### Next increments
+1. Synchronize dependencies and lockfile; restore reproducible install, strict typecheck and production build before claiming runtime acceptance.
+2. Site-wide editorial spacing/type/imagery and page transition refinement; verify all existing Cart, Wishlist, Compare, Quick View, Checkout, Order Tracking and PWA journeys.
+3. Contextual navigation, morphing menu controls and predictive search interaction polish.
+4. Purposeful GSAP scroll choreography for sections where it materially improves storytelling; retain Framer Motion for React state/UI interactions.
+5. Optional Three.js/WebGL product presentation only after approved product models and a graceful non-WebGL fallback are available.
+6. Desktop/mobile visual QA at 320, 375, 390, 430, 768 and 1366px; accessibility, reduced-motion, performance and regression tests.
+
+**Constraints:** no fake products, no unrelated stock/AI product imagery, no backend/admin/payment scope expansion, no unnecessary dependency additions, and no production-ready claim until all verification gates pass.
+
+
+## r21 — Owner screenshot feedback correction (2026-12-22)
+- [x] Replace the plain desktop category link row with a four-part icon-led category rail using existing taxonomy and routes.
+- [x] Correct rail proportions: 52px base height, 56px layout at 900–1100px, equal-width segments, natural long-label wrapping, active state and visible keyboard focus.
+- [x] Remove generic hero kicker, adjacent line, collection slogan, `IN FOCUS` label, visual index and scroll cue.
+- [x] Remove hero crosshair/ring decoration while preserving the product stage, real catalogue imagery and reduced-motion-aware parallax.
+- [x] Replace the Find My Gadget sparkle icon with a functional action arrow.
+- [ ] Browser screenshot acceptance at 900px, 1024px, 1366px and 390px; strict typecheck and production build remain blocked by dependency availability.
+
+**Acceptance rule:** do not reintroduce generic technology taglines, sparkle glyphs used as decoration, ornamental dash motifs, slide counters, or labels that do not communicate product information or an actual action.
+
+
+---
+## r22 focused refinement (2026-12-22; no new roadmap phase)
+- [x] Replace the duplicated desktop search magnifiers with one visible submit icon.
+- [x] Add live desktop category/product suggestions while typing, without requiring Enter.
+- [x] Improve typo tolerance for short brand terms, transposed letters, partial tokens and compact numeric model codes; retain the existing English/Bangla taxonomy and real product catalogue.
+- [x] Add keyboard selection, accessible listbox state, recent-search capture and outside-click dismissal.
+- [x] Rebalance footer columns, contact rows and responsive scaling for desktop/tablet/mobile.
+- [~] Static search and UI assertions pass. Browser interactions, responsive screenshot review, strict TypeScript and production build remain pending dependency recovery.
+
+
+## r23 — Mobile-native experience pass
+- [x] Add a dedicated <=899px mobile composition layer loaded after all existing styles; keep desktop geometry unchanged.
+- [x] Refine compact mobile header, menu state class, search entry and cart sizing.
+- [x] Tune mobile hero typography, product stage, CTA spacing and landscape fallback.
+- [x] Refine category directory rail, category cards, Shop by Need cards, product grids and swipeable featured rail.
+- [x] Refine mobile catalog filter bar, PDP gallery/purchase layout, cart/checkout/forms and sticky buy bar.
+- [x] Standardize 72px five-tab navigation plus safe-area inset; coordinate body, PDP sticky action and install prompt spacing.
+- [x] Rework mobile footer into two link panels plus a contact panel with a narrow-screen fallback.
+- [x] Add static responsive-layer assertions; preserve reduced-motion behavior and existing shopping routes/state.
+- [ ] Restore npm dependencies; run strict TypeScript and production build.
+- [ ] Browser/device visual acceptance at 320, 360, 390, 430 and 768px; test landscape, menu, search, product detail, cart, checkout, footer and PWA prompt.
+- [ ] Run cart/wishlist/compare/quick-view/checkout/order-tracking regression on touch devices before release.

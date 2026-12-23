@@ -35,13 +35,7 @@
 .quick-view-sheet__actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 4px; }
 .quick-view-sheet__actions .btn { flex: 1 1 140px; }
 
-.cart-route-sheet .bottom-sheet__panel { max-height: 92dvh; }
-.cart-route-sheet .bottom-sheet__body { padding-bottom: 28px; }
 .cart-page-head { display: grid; }
-
-@media (max-width: 899px) {
-  .cart-page-head { display: none; }
-}
 
 @media (min-width: 700px) {
   .quick-view-sheet__product { grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.2fr); align-items: start; }
@@ -63,6 +57,3 @@
   .quick-view { width: 38px; }
 }
 
-@media (max-width: 899px) {
-  .cart-route-sheet .empty-page { min-height: auto; padding-block: 36px; }
-}

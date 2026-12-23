@@ -18,8 +18,8 @@
 .featured__tabs { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
 .featured__tabs .chips { overflow-x: auto; scrollbar-width: none; }
 .featured__tabs .chips::-webkit-scrollbar { display: none; }
-.rail__item { width: 246px; }
-@media (min-width: 768px) { .rail__item { width: 290px; } }
+.rail--products > .rail__item { width: clamp(248px, calc((min(calc(100vw - 2 * var(--gutter)), var(--max)) - 48px) / 4), 320px); }
+@media (max-width: 899px) { .rail--products > .rail__item { width: min(76vw, 286px); } }
 
 /* Promo */
 .promo {
