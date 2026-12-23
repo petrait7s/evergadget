@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
-import { ArrowUpRight, Boxes, Check, ChevronRight, CircleAlert, FileImage, LayoutDashboard, LogOut, Package, Plus, Search, ShieldCheck, Tags, Upload, X } from 'lucide-react'
+import { ArrowUpRight, Boxes, Check, ChevronRight, CircleAlert, Download, FileImage, LayoutDashboard, LogOut, Package, Plus, Search, ShieldCheck, Tags, Upload, X } from 'lucide-react'
 import { AdminAuthProvider, useAdminAuth } from './AdminAuth'
 import { requireSupabase } from '../lib/supabase'
 import '../styles/admin.css'
@@ -132,26 +132,115 @@ function Stat({label,value,icon:Icon,note}:{label:string;value:number;icon:typeo
 function ChecklistItem({done,title,detail}:{done:boolean;title:string;detail:string}) { return <div className="eg-check-item"><span className={done?'is-done':''}>{done?<Check size={14}/>:<span/>}</span><div><b>{title}</b><small>{detail}</small></div></div> }
 function Status({status}:{status:string}) { return <span className={`eg-status eg-status-${status}`}>{status}</span> }
 
+type ProductListRow = ProductRow & {
+  categories?: { name: string } | null
+  brands?: { name: string } | null
+  product_images?: { storage_path: string; is_primary: boolean }[]
+  product_variants?: { stock_quantity: number; track_inventory: boolean; is_active: boolean }[]
+}
+
 function Products() {
-  const [rows,setRows]=useState<ProductRow[]>([])
+  const [rows,setRows]=useState<ProductListRow[]>([])
   const [query,setQuery]=useState('')
   const [filter,setFilter]=useState('all')
+  const [categoryFilter,setCategoryFilter]=useState('all')
+  const [brandFilter,setBrandFilter]=useState('all')
+  const [sort,setSort]=useState('updated')
+  const [categories,setCategories]=useState<CategoryRow[]>([])
+  const [brands,setBrands]=useState<BrandRow[]>([])
+  const [selected,setSelected]=useState<string[]>([])
   const [loading,setLoading]=useState(true)
+  const [busy,setBusy]=useState(false)
   const [error,setError]=useState('')
-  const [confirm,setConfirm]=useState<ProductRow|null>(null)
+  const [confirm,setConfirm]=useState<ProductListRow|null>(null)
   const navigate=useNavigate()
-  async function load(){setLoading(true);setError('');let q=requireSupabase().from('products').select('id,name,slug,sku,status,base_price,currency,category_id,brand_id,created_at,updated_at').order('updated_at',{ascending:false});if(filter!=='all')q=q.eq('status',filter);const {data,error}=await q;if(error)setError(error.message);else setRows((data||[]) as ProductRow[]);setLoading(false)}
-  useEffect(()=>{void load()},[filter])
-  const visible=rows.filter(p=>`${p.name} ${p.slug} ${p.sku||''}`.toLowerCase().includes(query.toLowerCase()))
-  async function archive(){if(!confirm)return;const {error}=await requireSupabase().from('products').update({status:'archived'}).eq('id',confirm.id);setConfirm(null);if(error)setError(error.message);else void load()}
+  const db=requireSupabase()
+
+  async function load(){
+    setLoading(true);setError('')
+    const [products,cats,brandRows]=await Promise.all([
+      db.from('products').select('id,name,slug,sku,status,base_price,currency,category_id,brand_id,created_at,updated_at,categories(name),brands(name),product_images(storage_path,is_primary),product_variants(stock_quantity,track_inventory,is_active)').order('updated_at',{ascending:false}),
+      db.from('categories').select('id,name,slug,is_active').order('name'),
+      db.from('brands').select('id,name,slug,is_active').order('name'),
+    ])
+    if(products.error) setError(products.error.message)
+    else setRows((products.data||[]) as unknown as ProductListRow[])
+    if(cats.data)setCategories(cats.data as CategoryRow[])
+    if(brandRows.data)setBrands(brandRows.data as BrandRow[])
+    setSelected([]);setLoading(false)
+  }
+  useEffect(()=>{void load()},[])
+
+  const visible=rows.filter(p=>{
+    const matchesText=`${p.name} ${p.slug} ${p.sku||''}`.toLowerCase().includes(query.toLowerCase())
+    return matchesText && (filter==='all'||p.status===filter) && (categoryFilter==='all'||p.category_id===categoryFilter) && (brandFilter==='all'||p.brand_id===brandFilter)
+  }).sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):sort==='price'?(a.base_price??0)-(b.base_price??0):sort==='oldest'?a.updated_at.localeCompare(b.updated_at):b.updated_at.localeCompare(a.updated_at))
+  const allVisibleSelected=visible.length>0 && visible.every(p=>selected.includes(p.id))
+  function toggleOne(id:string){setSelected(current=>current.includes(id)?current.filter(x=>x!==id):[...current,id])}
+  function toggleVisible(){setSelected(current=>allVisibleSelected?current.filter(id=>!visible.some(p=>p.id===id)):[...new Set([...current,...visible.map(p=>p.id)])])}
+  async function archiveSelected(){
+    if(!selected.length)return
+    setBusy(true);setError('')
+    const {error}=await db.from('products').update({status:'archived'}).in('id',selected)
+    if(error)setError(error.message)
+    else await load()
+    setBusy(false)
+  }
+  async function archiveOne(){
+    if(!confirm)return
+    setBusy(true);const {error}=await db.from('products').update({status:'archived'}).eq('id',confirm.id)
+    setConfirm(null);if(error)setError(error.message);else await load();setBusy(false)
+  }
+  function exportCsv(){
+    const headers=['Name','SKU','Slug','Category','Brand','Status','Price','Currency','Stock','Updated']
+    const lines=visible.map(p=>{
+      const stock=(p.product_variants||[]).filter(v=>v.is_active&&v.track_inventory).reduce((sum,v)=>sum+v.stock_quantity,0)
+      return [p.name,p.sku||'',p.slug,p.categories?.name||'',p.brands?.name||'',p.status,p.base_price??'',p.currency,stock,new Date(p.updated_at).toISOString()]
+    })
+    const csv=[headers,...lines].map(row=>row.map(value=>`"${String(value).replace(/"/g,'""')}"`).join(',')).join('\r\n')
+    const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));const link=document.createElement('a');link.href=url;link.download='ever-gadget-products.csv';link.click();URL.revokeObjectURL(url)
+  }
+  function imageUrl(p:ProductListRow){const image=p.product_images?.find(i=>i.is_primary)||p.product_images?.[0];return image?db.storage.from('product-media').getPublicUrl(image.storage_path).data.publicUrl:''}
+
   return <>
-    <PageHeading eyebrow="CATALOGUE" title="Products" description="Create and maintain the products customers can discover." action={<Link className="eg-primary eg-link-button" to="/admin/products/new"><Plus size={17}/> Add product</Link>}/>
+    <PageHeading eyebrow="CATALOGUE" title="Products" description="Manage your real catalogue from one searchable workspace." action={<Link className="eg-primary eg-link-button" to="/admin/products/new"><Plus size={17}/> Add product</Link>}/>
     {error&&<div className="eg-alert"><CircleAlert size={17}/>{error}</div>}
-    <div className="eg-toolbar"><label className="eg-search"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search name, SKU or slug"/></label><select value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All statuses</option><option value="published">Published</option><option value="draft">Drafts</option><option value="archived">Archived</option></select></div>
-    <section className="eg-panel"><div className="eg-panel-head"><div><span className="eg-eyebrow">PRODUCT LIBRARY</span><h2>{visible.length} products</h2></div><span className="eg-muted">New catalogue · verified items only</span></div>
-      {loading?<div className="eg-empty">Loading products…</div>:visible.length?<div className="eg-table-wrap"><table><thead><tr><th>Product</th><th>SKU</th><th>Status</th><th>Price</th><th>Last updated</th><th/></tr></thead><tbody>{visible.map(p=><tr key={p.id}><td><b>{p.name}</b><small>{p.slug}</small></td><td>{p.sku||'—'}</td><td><Status status={p.status}/></td><td>{money(p.base_price,p.currency)}</td><td>{new Date(p.updated_at).toLocaleDateString()}</td><td><button className="eg-icon-button" onClick={()=>navigate(`/admin/products/${p.id}`)} aria-label={`Edit ${p.name}`}><ChevronRight size={18}/></button></td></tr>)}</tbody></table></div>:<div className="eg-empty"><Package size={26}/><b>No products found</b><span>{query?'Try another search.':'Your production catalogue is intentionally empty. Add real products when ready.'}</span><Link to="/admin/products/new" className="eg-primary eg-link-button"><Plus size={16}/> Add product</Link></div>}
+    <div className="eg-product-summary">
+      <button className={filter==='all'?'is-active':''} onClick={()=>setFilter('all')}><span>All products</span><b>{rows.length}</b></button>
+      <button className={filter==='published'?'is-active':''} onClick={()=>setFilter('published')}><span>Published</span><b>{rows.filter(p=>p.status==='published').length}</b></button>
+      <button className={filter==='draft'?'is-active':''} onClick={()=>setFilter('draft')}><span>Drafts</span><b>{rows.filter(p=>p.status==='draft').length}</b></button>
+      <button className={filter==='archived'?'is-active':''} onClick={()=>setFilter('archived')}><span>Archived</span><b>{rows.filter(p=>p.status==='archived').length}</b></button>
+    </div>
+    <section className="eg-panel eg-product-manager">
+      <div className="eg-product-toolbar">
+        <label className="eg-search"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search product, SKU or model"/></label>
+        <select aria-label="Filter by category" value={categoryFilter} onChange={e=>setCategoryFilter(e.target.value)}><option value="all">All categories</option>{categories.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select>
+        <select aria-label="Filter by brand" value={brandFilter} onChange={e=>setBrandFilter(e.target.value)}><option value="all">All brands</option>{brands.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}</select>
+        <select aria-label="Sort products" value={sort} onChange={e=>setSort(e.target.value)}><option value="updated">Recently updated</option><option value="oldest">Oldest updated</option><option value="name">Name A–Z</option><option value="price">Price low–high</option></select>
+        <button className="eg-secondary eg-link-button" onClick={exportCsv} disabled={!visible.length}><Download size={16}/> Export CSV</button>
+      </div>
+      {selected.length>0&&<div className="eg-bulk-bar"><span>{selected.length} selected</span><button className="eg-secondary" onClick={()=>setSelected([])}>Clear selection</button><button className="eg-danger-button" disabled={busy} onClick={archiveSelected}>Archive selected</button></div>}
+      <div className="eg-product-table-head"><div><span className="eg-eyebrow">PRODUCT LIBRARY</span><h2>{visible.length} {visible.length===1?'product':'products'}</h2></div><span className="eg-muted">Select rows to manage multiple products</span></div>
+      {loading?<div className="eg-empty">Loading catalogue…</div>:visible.length?<>
+        <div className="eg-table-wrap eg-product-table-wrap"><table className="eg-product-table"><thead><tr><th><input aria-label="Select all visible products" type="checkbox" checked={allVisibleSelected} onChange={toggleVisible}/></th><th>Product</th><th>Category / Brand</th><th>Price</th><th>Stock</th><th>Status</th><th>Updated</th><th/></tr></thead><tbody>{visible.map(p=>{
+          const stockRows=(p.product_variants||[]).filter(v=>v.is_active&&v.track_inventory)
+          const stock=stockRows.reduce((sum,v)=>sum+v.stock_quantity,0)
+          const src=imageUrl(p)
+          return <tr key={p.id}>
+            <td><input aria-label={`Select ${p.name}`} type="checkbox" checked={selected.includes(p.id)} onChange={()=>toggleOne(p.id)}/></td>
+            <td><div className="eg-product-cell"><div className="eg-product-thumb">{src?<img src={src} alt="" loading="lazy"/>:<FileImage size={19}/>}</div><span><b>{p.name}</b><small>{p.sku||'No SKU'} · {p.slug}</small></span></div></td>
+            <td><b className="eg-table-main">{p.categories?.name||'Uncategorised'}</b><small className="eg-table-sub">{p.brands?.name||'No brand'}</small></td>
+            <td>{money(p.base_price,p.currency)}</td>
+            <td>{stockRows.length?stock:'Not tracked'}</td>
+            <td><Status status={p.status}/></td>
+            <td>{new Date(p.updated_at).toLocaleDateString()}</td>
+            <td><div className="eg-row-actions"><button className="eg-icon-button" onClick={()=>navigate(`/admin/products/${p.id}`)} aria-label={`Edit ${p.name}`} title="Edit product"><ChevronRight size={18}/></button>{p.status!=='archived'&&<button className="eg-icon-button" onClick={()=>setConfirm(p)} aria-label={`Archive ${p.name}`} title="Archive product"><X size={16}/></button>}</div></td>
+          </tr>
+        })}</tbody></table></div>
+        <div className="eg-product-mobile-list">{visible.map(p=>{const src=imageUrl(p);const stockRows=(p.product_variants||[]).filter(v=>v.is_active&&v.track_inventory);const stock=stockRows.reduce((sum,v)=>sum+v.stock_quantity,0);return <article className="eg-product-mobile-row" key={p.id}><label className="eg-mobile-select"><input type="checkbox" checked={selected.includes(p.id)} onChange={()=>toggleOne(p.id)}/></label><div className="eg-product-thumb">{src?<img src={src} alt="" loading="lazy"/>:<FileImage size={19}/>}</div><div className="eg-product-mobile-info"><b>{p.name}</b><small>{p.sku||'No SKU'} · {p.categories?.name||'Uncategorised'}</small><div><strong>{money(p.base_price,p.currency)}</strong><Status status={p.status}/></div><small>{stockRows.length?`Stock: ${stock}`:'Inventory not tracked'} · {new Date(p.updated_at).toLocaleDateString()}</small></div><button className="eg-icon-button" onClick={()=>navigate(`/admin/products/${p.id}`)} aria-label={`Edit ${p.name}`}><ChevronRight size={18}/></button></article>})}</div>
+      </>:<div className="eg-empty"><Package size={26}/><b>No products found</b><span>{query||categoryFilter!=='all'||brandFilter!=='all'?'Adjust your search or filters.':'Your production catalogue is intentionally empty. Add real products when ready.'}</span><Link to="/admin/products/new" className="eg-primary eg-link-button"><Plus size={16}/> Add first product</Link></div>}
     </section>
-    {confirm&&<div className="eg-modal-backdrop"><div className="eg-modal"><button className="eg-modal-close" onClick={()=>setConfirm(null)}><X/></button><h2>Archive product?</h2><p>{confirm.name} will no longer appear on the storefront. Its record remains in your catalogue.</p><button className="eg-primary" onClick={archive}>Archive product</button></div></div>}
+    {confirm&&<div className="eg-modal-backdrop"><div className="eg-modal"><button className="eg-modal-close" onClick={()=>setConfirm(null)}><X/></button><h2>Archive product?</h2><p>{confirm.name} will no longer appear on the storefront. Its record remains in your catalogue.</p><button className="eg-primary" disabled={busy} onClick={archiveOne}>Archive product</button></div></div>}
   </>
 }
 

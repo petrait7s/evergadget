@@ -1,0 +1,21 @@
+import fs from 'node:fs'
+import path from 'node:path'
+const root=process.cwd(), app=fs.readFileSync(path.join(root,'src/admin/AdminApp.tsx'),'utf8'), css=fs.readFileSync(path.join(root,'src/styles/admin.css'),'utf8')
+const checks=[];const check=(name,ok)=>checks.push([name,!!ok])
+check('Product manager queries existing Supabase catalogue',/from\('products'\)\.select/.test(app))
+check('Product table includes category and brand',/categories\(name\),brands\(name\)/.test(app))
+check('Product table includes primary image metadata',/product_images\(storage_path,is_primary\)/.test(app))
+check('Inventory displayed from active tracked variants',/stock_quantity/.test(app)&&/track_inventory/.test(app))
+check('Status summary filters all catalogue states',/Published/.test(app)&&/Drafts/.test(app)&&/Archived/.test(app))
+check('Search supports product name SKU and model slug',/Search product, SKU or model/.test(app))
+check('Category filter implemented',/Filter by category/.test(app))
+check('Brand filter implemented',/Filter by brand/.test(app))
+check('Sorting options implemented',/Name A–Z/.test(app)&&/Price low–high/.test(app))
+check('Bulk selection and archive implemented',/archiveSelected/.test(app)&&/\.in\('id',selected\)/.test(app))
+check('CSV export uses current filtered products',/function exportCsv/.test(app)&&/ever-gadget-products\.csv/.test(app))
+check('Mobile list layout implemented',/eg-product-mobile-list/.test(app)&&/\.eg-product-mobile-list\{display:grid\}/.test(css))
+check('Desktop table layout implemented',/eg-product-table/.test(app)&&/\.eg-product-table-wrap table/.test(css))
+check('No mock product records inserted',!/insert\s+into\s+public\.products/i.test(app))
+for(const [name,ok] of checks)console.log(`${ok?'PASS':'FAIL'} ${name}`)
+console.log(`\nr27 audit: ${checks.filter(x=>x[1]).length}/${checks.length} passed`)
+if(checks.some(x=>!x[1]))process.exitCode=1

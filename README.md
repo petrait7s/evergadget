@@ -32,3 +32,8 @@ See [`docs/R25-BACKEND-FOUNDATION.md`](docs/R25-BACKEND-FOUNDATION.md) for the S
 ## r26 Admin Panel
 
 The single-admin catalogue control interface is available at `/admin/login`. Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` locally and in Vercel before signing in. See [`docs/R26-ADMIN-PANEL.md`](docs/R26-ADMIN-PANEL.md) for setup, security boundaries and current limitations. The production catalogue remains empty until real products are added by the owner.
+
+
+## r27 Product Manager
+
+The `/admin/products` workspace now provides catalogue search, status/category/brand filters, sorting, desktop table and mobile list layouts, bulk archive and CSV export. See `docs/R27-PRODUCT-MANAGER.md`.

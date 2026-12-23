@@ -10,7 +10,8 @@
     "audit:ui": "node scripts/audit-ui.mjs",
     "audit:mobile-browser": "node scripts/audit-mobile-browser.mjs",
     "audit:r25": "node scripts/audit-r25.mjs",
-    "audit:r26": "node scripts/audit-r26.mjs"
+    "audit:r26": "node scripts/audit-r26.mjs",
+    "audit:r27": "node scripts/audit-r27.mjs"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
