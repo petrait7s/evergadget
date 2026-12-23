@@ -27,3 +27,8 @@ r23 adds a distinct mobile-native layout layer for phones and compact tablets: a
 ## Backend foundation (r25)
 
 See [`docs/R25-BACKEND-FOUNDATION.md`](docs/R25-BACKEND-FOUNDATION.md) for the Supabase PostgreSQL schema, single-admin security model, migration instructions and verification steps. The existing storefront remains frontend-only until the later integration phase.
+
+
+## r26 Admin Panel
+
+The single-admin catalogue control interface is available at `/admin/login`. Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` locally and in Vercel before signing in. See [`docs/R26-ADMIN-PANEL.md`](docs/R26-ADMIN-PANEL.md) for setup, security boundaries and current limitations. The production catalogue remains empty until real products are added by the owner.

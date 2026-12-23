@@ -9,7 +9,8 @@
     "preview": "vite preview --host 0.0.0.0",
     "audit:ui": "node scripts/audit-ui.mjs",
     "audit:mobile-browser": "node scripts/audit-mobile-browser.mjs",
-    "audit:r25": "node scripts/audit-r25.mjs"
+    "audit:r25": "node scripts/audit-r25.mjs",
+    "audit:r26": "node scripts/audit-r26.mjs"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
@@ -21,7 +22,8 @@
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.1.0",
     "zustand": "^5.1.0",
-    "embla-carousel-react": "^8.6.0"
+    "embla-carousel-react": "^8.6.0",
+    "@supabase/supabase-js": "^2.89.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.0",

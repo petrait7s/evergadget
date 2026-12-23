@@ -12,6 +12,7 @@ import CartFlyToBag from './components/CartFlyToBag'
 import CompareTray from './components/CompareTray'
 import PremiumPointer from './components/PremiumPointer'
 import { useColorMorph } from './lib/useColorMorph'
+import AdminApp from './admin/AdminApp'
 import { useTilt } from './lib/useTilt'
 
 const Home = lazy(() => import('./pages/Home'))
@@ -121,8 +122,11 @@ function RouteContent() {
 }
 
 export default function App() {
+  const location = useLocation()
+  const isAdminRoute = location.pathname.startsWith('/admin')
   useColorMorph()
   useTilt()
+  if (isAdminRoute) return <AdminApp />
   return <>
     <PremiumPointer />
     <SmoothScroll />
