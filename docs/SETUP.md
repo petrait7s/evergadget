@@ -54,3 +54,8 @@ After dependencies are installed and the lockfile is synchronized, the build run
 - Customer-facing warranty labels/serial checks are withheld until product-specific warranty terms and an authorised manufacturer registry are supplied.
 - Product imagery remains mock/remote references or icon fallback until approved assets are supplied; see `docs/ASSET-CHECKLIST.md`. The 24 mock catalogue products require approved primary images and 4–8 total gallery views each; four featured products also require transparent hero cutouts. Optional GLB models are not present.
 - The admin panel and backend/auth/payment implementation are separate, explicitly deferred work.
+
+
+## r25 Supabase backend foundation
+
+The Supabase migration and single-admin setup instructions are documented in [`R25-BACKEND-FOUNDATION.md`](R25-BACKEND-FOUNDATION.md). Apply the migration with `npx supabase db push` after linking the owner-created project. Do not add service-role keys or database passwords to `.env` files committed to Git. The frontend does not connect to Supabase until the subsequent integration phase.

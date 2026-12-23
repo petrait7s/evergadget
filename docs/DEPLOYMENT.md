@@ -96,7 +96,7 @@ No real domain or hosting provider has been selected, so no DNS record values ar
 
 ## 7. Operational boundaries
 
-This is a frontend-only storefront. The current checkout is a local demo and does not send an order to the business. COD/bKash/Nagad selections do not create a payment or a fulfilment request. Cart data is browser-persisted; demo order details and alert preferences are session-only and are not stored in localStorage. No backend, live inventory, payment gateway, courier API, email/push service, manufacturer warranty registry or admin panel is connected.
+This is currently a frontend storefront with an r25 Supabase database-foundation migration prepared but not yet connected to the deployed app. The current checkout is a local demo and does not send an order to the business. COD/bKash/Nagad selections do not create a payment or a fulfilment request. Cart data is browser-persisted; demo order details and alert preferences are session-only and are not stored in localStorage. No live frontend-to-backend connection, live inventory, payment gateway, courier API, email/push service, manufacturer warranty registry or admin panel is connected. See `R25-BACKEND-FOUNDATION.md` for the database migration and single-admin provisioning steps.
 
 Do not accept real customer payments or rely on the demo checkout as an order-management system. Use the phone, email or WhatsApp enquiry links until separately approved backend services are commissioned.
 
